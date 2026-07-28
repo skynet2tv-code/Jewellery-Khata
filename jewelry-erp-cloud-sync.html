@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johuri Khata — Imitation Jewelry ERP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.12.3/JsBarcode.all.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#FAF6EE;
+  --surface:#FFFFFF;
+  --surface-alt:#FBF3E7;
+  --primary:#6B1F2A;
+  --primary-dark:#4E1620;
+  --accent:#B8860B;
+  --accent-light:#E8D5C4;
+  --accent-soft:#F3E6D0;
+  --text:#2B2420;
+  --text-muted:#8A7C6C;
+  --border:#EADFCB;
+  --success:#3F7D5C;
+  --success-bg:#E7F2EC;
+  --danger:#B33A3A;
+  --danger-bg:#FBEAEA;
+  --radius:10px;
+  --shadow:0 2px 10px rgba(107,31,42,0.06);
+  --shadow-lg:0 12px 32px rgba(107,31,42,0.14);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Work Sans',sans-serif;
+  font-size:14.5px;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{font-family:'Playfair Display',serif;}
+#app{display:flex;min-height:100vh;}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+  width:230px;flex-shrink:0;
+  background:linear-gradient(180deg,var(--primary) 0%,var(--primary-dark) 100%);
+  color:#F4E8D8;
+  display:flex;flex-direction:column;
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.brand{
+  padding:22px 20px 16px 20px;
+  border-bottom:1px solid rgba(244,232,216,0.15);
+}
+.brand-mark{
+  font-family:'Playfair Display',serif;font-weight:800;font-size:22px;color:#F4E1B8;
+  letter-spacing:0.5px;
+}
+.brand-sub{font-size:11.5px;color:#D8B98F;margin-top:3px;letter-spacing:0.4px;}
+.nav{flex:1;padding:14px 10px;}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;margin-bottom:3px;border-radius:8px;
+  cursor:pointer;font-size:14px;color:#EEDFC7;
+  transition:background .15s ease;user-select:none;
+  border:1px solid transparent;
+}
+.nav-item:hover{background:rgba(244,232,216,0.08);}
+.nav-item.active{background:rgba(244,225,184,0.16);border-color:rgba(244,225,184,0.25);color:#F7E9C9;font-weight:600;}
+.nav-icon{width:18px;text-align:center;font-size:15px;}
+.nav-group-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:#B99A78;padding:14px 12px 6px;}
+.sidebar-foot{padding:14px 18px;font-size:11px;color:#B99A78;border-top:1px solid rgba(244,232,216,0.12);}
+
+/* ---------- Main ---------- */
+main{flex:1;min-width:0;display:flex;flex-direction:column;}
+.topbar{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:16px 26px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:5;
+}
+.topbar h1{font-size:21px;margin:0;color:var(--primary-dark);}
+.topbar .biz-name{font-size:12.5px;color:var(--text-muted);}
+.content{padding:22px 26px 60px;max-width:1180px;}
+
+/* ---------- Buttons ---------- */
+.btn{
+  font-family:inherit;font-size:13.5px;font-weight:600;
+  padding:9px 16px;border-radius:8px;border:1px solid transparent;
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  transition:filter .12s ease, transform .05s ease;
+}
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:var(--primary);color:#fff;}
+.btn-primary:hover{filter:brightness(1.08);}
+.btn-gold{background:var(--accent);color:#fff;}
+.btn-gold:hover{filter:brightness(1.08);}
+.btn-outline{background:transparent;border-color:var(--border);color:var(--text);}
+.btn-outline:hover{background:var(--surface-alt);}
+.btn-danger{background:var(--danger-bg);color:var(--danger);}
+.btn-danger:hover{background:#f5d7d7;}
+.btn-sm{padding:5px 10px;font-size:12.5px;border-radius:6px;}
+.btn-icon{padding:6px 9px;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+
+/* ---------- Cards / layout ---------- */
+.grid-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+@media(max-width:980px){.grid-cards{grid-template-columns:repeat(2,1fr);}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);}
+.stat-label{font-size:12px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px;}
+.stat-value{font-size:24px;font-weight:700;margin-top:6px;color:var(--primary-dark);font-family:'Playfair Display',serif;}
+.stat-sub{font-size:11.5px;color:var(--text-muted);margin-top:4px;}
+.stat-value.gold{color:var(--accent);}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:18px;}
+.panel-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.panel-head h3{margin:0;font-size:16px;color:var(--primary-dark);}
+.panel-body{padding:16px 18px;}
+
+/* ---------- Tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:13.5px;}
+th{
+  text-align:left;background:var(--surface-alt);color:var(--primary-dark);
+  font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.3px;
+  padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap;
+}
+td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:middle;}
+tbody tr:hover{background:#FFFDF8;}
+.table-wrap{overflow-x:auto;}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:600;}
+.tag-low{background:var(--danger-bg);color:var(--danger);}
+.tag-ok{background:var(--success-bg);color:var(--success);}
+.tag-muted{background:var(--accent-soft);color:var(--accent);}
+.row-actions{display:flex;gap:6px;}
+.empty-state{text-align:center;padding:40px 20px;color:var(--text-muted);}
+.empty-state .big{font-size:32px;margin-bottom:8px;}
+
+/* ---------- Forms ---------- */
+label{font-size:12.5px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:5px;}
+input,select,textarea{
+  width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:7px;
+  font-family:inherit;font-size:13.5px;background:#fff;color:var(--text);
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-light);border-color:var(--accent);}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:780px){.form-grid{grid-template-columns:repeat(2,1fr);}}
+.field{margin-bottom:0;}
+.field-full{grid-column:1/-1;}
+.form-actions{margin-top:18px;display:flex;gap:10px;justify-content:flex-end;}
+.search-bar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap;}
+.search-bar input[type=text]{max-width:280px;}
+.pill-toggle{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.pill-toggle button{border:none;background:#fff;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text-muted);}
+.pill-toggle button.active{background:var(--primary);color:#fff;}
+
+/* ---------- Modal ---------- */
+.modal-overlay{position:fixed;inset:0;background:rgba(43,36,32,0.45);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto;z-index:100;}
+.modal-overlay.hidden{display:none;}
+.modal{background:var(--surface);border-radius:12px;width:100%;max-width:640px;box-shadow:var(--shadow-lg);animation:pop .15s ease;}
+@keyframes pop{from{transform:translateY(8px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.modal-head h3{margin:0;color:var(--primary-dark);font-size:17px;}
+.modal-close{cursor:pointer;background:none;border:none;font-size:20px;color:var(--text-muted);line-height:1;}
+.modal-body{padding:18px 20px;}
+
+/* ---------- Line items (purchase / sale) ---------- */
+.line-add{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;align-items:end;background:var(--surface-alt);padding:12px;border-radius:9px;margin-bottom:14px;}
+@media(max-width:900px){.line-add{grid-template-columns:1fr 1fr;}}
+.totals-box{margin-left:auto;max-width:320px;font-size:13.5px;}
+.totals-box .trow{display:flex;justify-content:space-between;padding:5px 0;}
+.totals-box .trow.grand{border-top:2px solid var(--primary);margin-top:6px;padding-top:10px;font-size:16px;font-weight:700;color:var(--primary-dark);}
+.hint{font-size:11.5px;color:var(--text-muted);margin-top:4px;}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--primary-dark);color:#F7E9C9;padding:12px 20px;border-radius:9px;box-shadow:var(--shadow-lg);font-size:13.5px;font-weight:600;z-index:200;}
+.toast.hidden{display:none;}
+.toast.error{background:var(--danger);}
+
+.hidden{display:none !important;}
+
+/* ---------- Print invoice ---------- */
+.print-area{display:none;}
+@media print{
+  @page{ margin:10mm; }
+  body > *{display:none !important;}
+  body > #printArea{display:block !important;position:static;width:100%;padding:0;margin:0;}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;color-adjust:exact !important;}
+  .inv-print{page-break-inside:avoid;break-inside:avoid;}
+  .inv-sign-row,.inv-terms,.items-table,.inv-foot-table{page-break-inside:avoid;break-inside:avoid;}
+}
+.inv-print{font-family:'Work Sans',sans-serif;color:#2B2420;}
+.inv-band-title{background:#F3E6D0;text-align:center;padding:14px 10px 10px;border:1px solid #D8B98F;border-bottom:none;}
+.inv-band-title h2{font-family:'Playfair Display',serif;color:#6B1F2A;margin:0;font-size:26px;letter-spacing:1px;}
+.inv-head{display:flex;justify-content:space-between;border-bottom:2px solid #6B1F2A;padding-bottom:12px;margin-bottom:14px;}
+.inv-head .r{text-align:right;}
+.inv-head h2{font-family:'Playfair Display',serif;color:#6B1F2A;margin:0 0 2px;}
+.inv-meta{display:flex;justify-content:space-between;margin-bottom:14px;font-size:13px;}
+.inv-band-sub{background:#B8860B;color:#fff;text-align:center;padding:8px 10px;font-size:12px;line-height:1.6;}
+.inv-band-black{background:#2B2420;color:#F7E9C9;text-align:center;padding:7px;font-size:14px;font-weight:700;letter-spacing:2px;}
+.inv-meta-grid{display:flex;border:1px solid #EADFCB;border-top:none;font-size:12.5px;}
+.inv-meta-col{flex:1;padding:10px 14px;}
+.inv-meta-col:first-child{border-right:1px solid #EADFCB;}
+.inv-meta-row{display:flex;padding:3px 0;}
+.inv-meta-label{width:130px;font-weight:700;color:#6B1F2A;flex-shrink:0;}
+.inv-meta-value{color:#2B2420;}
+.inv-meta-placeholder{color:#B0A290;font-style:italic;}
+.inv-print table{width:100%;border-collapse:collapse;font-size:12.5px;}
+.inv-print th{background:#F3E6D0;border:1px solid #D8B98F;padding:6px 8px;color:#6B1F2A;}
+.inv-print td{border:1px solid #EADFCB;padding:6px 8px;}
+.items-table td:nth-child(4),.items-table td:nth-child(5),.items-table td:nth-child(6),.items-table td:nth-child(7),.items-table td:nth-child(8){white-space:nowrap;}
+.inv-foot-table td{border:1px solid #EADFCB;}
+.inv-foot-label{text-align:right;font-weight:700;background:#FBF3E7;}
+.inv-grand-row td{background:#2B2420;color:#F7E9C9;font-weight:700;font-size:14px;}
+.inv-terms{border:1px solid #D8B98F;margin-top:18px;}
+.inv-terms-head{background:#B8860B;color:#fff;padding:7px 12px;font-weight:700;font-size:13px;}
+.inv-terms-body{padding:10px 16px;font-size:12px;}
+.inv-terms-body ol{margin:0;padding-left:18px;}
+.inv-terms-body li{margin-bottom:4px;}
+.inv-sign-row{display:flex;justify-content:space-between;margin-top:24px;gap:20px;}
+.inv-sign-col{width:46%;text-align:center;font-size:13px;}
+.inv-sign-col .sig-space{height:46px;border-bottom:1px solid #8A7C6C;}
+.inv-sign-col .sig-line{color:#5a5044;margin-top:6px;}
+.inv-sign-col .for-biz{color:#B8860B;font-weight:700;margin-bottom:44px;}
+.inv-thanks-bar{background:#B8860B;height:6px;margin-top:20px;}
+.inv-thanks-text{text-align:center;font-style:italic;color:#5a5044;padding:10px 0 0;font-size:12.5px;}
+.inv-totals{margin-left:auto;max-width:300px;margin-top:10px;font-size:13px;}
+.inv-totals .trow{display:flex;justify-content:space-between;padding:3px 0;}
+.inv-totals .grand{border-top:1.5px solid #6B1F2A;font-weight:700;font-size:15px;padding-top:6px;margin-top:4px;}
+.inv-words{margin-top:10px;font-size:12.5px;font-style:italic;color:#5a5044;}
+.inv-foot{margin-top:26px;display:flex;justify-content:space-between;font-size:12px;color:#5a5044;}
+
+.loader{padding:60px;text-align:center;color:var(--text-muted);}
+
+/* ---------- Barcode labels & scanner ---------- */
+.barcode-preview-box{text-align:center;padding:10px;border:1px dashed var(--border);border-radius:8px;background:#fff;}
+.barcode-preview-box svg{max-width:100%;height:auto;}
+.barcode-labels-grid{display:none;}
+.barcode-labels-thermal{display:none;}
+@media print{
+  .barcode-labels-grid{display:grid !important;grid-template-columns:repeat(3,1fr);gap:6mm;}
+  .barcode-label{border:1px dashed #999;border-radius:4px;padding:6px;text-align:center;page-break-inside:avoid;break-inside:avoid;}
+  .barcode-label .bl-biz{font-size:9px;color:#8A7C6C;margin-bottom:2px;}
+  .barcode-label .bl-name{font-size:11px;font-weight:700;color:#2B2420;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .barcode-label .bl-price{font-size:11px;color:#6B1F2A;font-weight:700;margin-top:2px;}
+
+  .barcode-labels-thermal{display:block !important;}
+  .barcode-label-single{
+    width:100%;height:100%;box-sizing:border-box;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:1.5mm;page-break-after:always;break-after:page;
+    overflow:hidden;
+  }
+  .barcode-label-single:last-child{page-break-after:auto;break-after:auto;}
+  .barcode-label-single .bl-biz{font-size:2.6mm;color:#5a5044;margin-bottom:0.5mm;}
+  .barcode-label-single .bl-name{font-size:3mm;font-weight:700;color:#2B2420;margin-bottom:0.5mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+  .barcode-label-single svg{width:88%;height:auto;}
+  .barcode-label-single .bl-price{font-size:3mm;color:#6B1F2A;font-weight:700;margin-top:0.5mm;}
+}
+#scannerContainer{width:100%;min-height:260px;border-radius:8px;overflow:hidden;background:#000;}
+#scannerContainer video{width:100% !important;}
+
+/* ---------- Mobile responsive ---------- */
+.hamburger-btn{display:none;background:none;border:none;font-size:20px;color:var(--primary-dark);cursor:pointer;padding:4px 8px;line-height:1;}
+#sidebarBackdrop{display:none;}
+@media(max-width:900px){
+  html,body{overflow-x:hidden;width:100%;}
+  #app{display:block;}
+  .sidebar{
+    position:fixed;top:0;left:0;height:100vh;z-index:60;
+    transform:translateX(-100%);transition:transform .25s ease;
+    box-shadow:var(--shadow-lg);
+  }
+  .sidebar.open{transform:translateX(0);}
+  #sidebarBackdrop{
+    position:fixed;inset:0;background:rgba(43,36,32,0.5);z-index:55;
+  }
+  #sidebarBackdrop.show{display:block;}
+  main{width:100%;min-width:0;}
+  .hamburger-btn{display:inline-flex;}
+  .topbar{padding:12px 14px;}
+  .topbar h1{font-size:18px;}
+  .content{padding:14px 12px 50px;}
+  .grid-cards{grid-template-columns:1fr 1fr;}
+  .form-grid{grid-template-columns:1fr 1fr;}
+  .line-add{grid-template-columns:1fr 1fr;}
+  table{font-size:12.5px;}
+}
+@media(max-width:520px){
+  .grid-cards{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .line-add{grid-template-columns:1fr;}
+  .biz-name{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">Johuri Khata</div>
+      <div class="brand-sub">Imitation Jewelry ERP</div>
+    </div>
+    <nav class="nav" id="navList"></nav>
+    <div class="sidebar-foot">All data is saved securely<br>for your business only</div>
+  </aside>
+  <div id="sidebarBackdrop"></div>
+
+  <main>
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu">☰</button>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span id="syncBadge" style="font-size:12px;"></span>
+        <div class="biz-name" id="bizNameTag">—</div>
+      </div>
+    </div>
+    <div class="content" id="content">
+      <div class="loader">Loading…</div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal" id="modalBox"></div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+<div class="print-area" id="printArea"></div>
+
+<script>
+/* ============================================================
+   Johuri Khata — Imitation Jewelry Manufacturer/Wholesaler ERP
+   Single-file app. Data persists in this browser via localStorage.
+   ============================================================ */
+
+const STORE_KEYS = ['settings','products','customers','suppliers','purchases','sales','counters'];
+
+const DEFAULTS = {
+  settings: {
+    bizName:'Your Jewelry Business',
+    address:'',
+    phone:'',
+    email:'',
+    gstin:'',
+    state:'West Bengal',
+    invoicePrefix:'INV',
+    purchasePrefix:'PUR',
+    paymentTermsDays: 30,
+    customCategories: [],
+    terms: [
+      'Goods once sold will not be taken back.',
+      'All disputes subject to local jurisdiction.',
+      'E. & O.E.',
+      'Payment within 30 days of invoice.'
+    ]
+  },
+  products: [],
+  customers: [],
+  suppliers: [],
+  purchases: [],
+  sales: [],
+  counters: { invoiceSeq: 1, purchaseSeq: 1, skuSeq: 1 }
+};
+
+let DB = null; // in-memory mirror of all data
+
+const STATES = ["West Bengal","Delhi","Maharashtra","Karnataka","Tamil Nadu","Uttar Pradesh","Gujarat","Rajasthan","Bihar","Assam","Odisha","Kerala","Punjab","Haryana","Madhya Pradesh","Telangana","Andhra Pradesh","Jharkhand","Chhattisgarh","Uttarakhand","Himachal Pradesh","Tripura","Meghalaya","Manipur","Nagaland","Goa","Sikkim","Other"];
+const STATE_CODES = {"Jammu and Kashmir":"01","Himachal Pradesh":"02","Punjab":"03","Chandigarh":"04","Uttarakhand":"05","Haryana":"06","Delhi":"07","Rajasthan":"08","Uttar Pradesh":"09","Bihar":"10","Sikkim":"11","Assam":"18","West Bengal":"19","Jharkhand":"20","Odisha":"21","Chhattisgarh":"22","Madhya Pradesh":"23","Gujarat":"24","Maharashtra":"27","Andhra Pradesh":"37","Karnataka":"29","Goa":"30","Kerala":"32","Tamil Nadu":"33","Telangana":"36","Tripura":"16","Meghalaya":"17","Manipur":"14","Nagaland":"13","Other":"-"};
+function stateCode(state){ return STATE_CODES[state] || '-'; }
+const CATEGORIES = ["Necklace / Haar","Earrings","Bangles","Rings","Bracelet","Anklet / Payal","Jewelry Set","Pendant","Tikli / Hair Jewelry","Other"];
+function allCategories(){
+  const custom = (DB.settings.customCategories||[]);
+  const base = CATEGORIES.filter(c=>c!=='Other');
+  return [...base, ...custom, 'Other'];
+}
+const UNITS = ["Pcs","Set","Pair","Gram"];
+
+/* ---------------- Storage helpers ---------------- */
+/* Uses the browser's own localStorage so this file works standalone —
+   on any computer or phone browser, opened directly, with no internet
+   or Claude.ai needed. Data is saved on THIS device/browser only.
+   If localStorage isn't available (e.g. the file was opened inside a
+   quick-view/content:// viewer instead of a real browser), we fall back
+   to in-memory storage for the current session and show a warning. */
+const LS_PREFIX = 'johuriKhata_';
+let STORAGE_OK = false;
+const MEMORY_FALLBACK = {};
+
+/* content:// and blob:// origins can let localStorage.setItem succeed
+   WITHOUT actually surviving a reload (each open = a fresh, throwaway
+   origin) — this gave a false "✓ saving" status before. Treat these
+   as unreliable outright rather than trusting the quick set/get test. */
+function isUnreliableOrigin(){
+  const proto = location.protocol;
+  return proto === 'content:' || proto === 'blob:' || proto === 'data:' || proto === 'about:';
+}
+function checkStorageAvailable(){
+  if(isUnreliableOrigin()) return false;
+  try{
+    const t = '__johuri_test__';
+    localStorage.setItem(t,'1');
+    const back = localStorage.getItem(t);
+    localStorage.removeItem(t);
+    return back === '1';
+  }catch(e){
+    return false;
+  }
+}
+
+async function loadAll(){
+  DB = {};
+  STORAGE_OK = checkStorageAvailable();
+  for(const key of STORE_KEYS){
+    try{
+      const raw = STORAGE_OK ? localStorage.getItem(LS_PREFIX+key) : MEMORY_FALLBACK[key];
+      DB[key] = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULTS[key]));
+    }catch(e){
+      DB[key] = JSON.parse(JSON.stringify(DEFAULTS[key]));
+    }
+  }
+  if(!STORAGE_OK) showStorageWarning();
+
+  // Pull latest data from Google Sheets (if configured) so this device sees
+  // changes made from any other device/phone. Local cache is used instantly
+  // while this happens, so the app never blocks on network.
+  if(getGSheetUrl()){
+    const serverData = await pullAllFromSheet();
+    if(serverData){
+      for(const key of STORE_KEYS){
+        if(serverData[key] !== undefined && serverData[key] !== null){
+          DB[key] = serverData[key];
+          try{
+            if(STORAGE_OK) localStorage.setItem(LS_PREFIX+key, JSON.stringify(DB[key]));
+            else MEMORY_FALLBACK[key] = JSON.stringify(DB[key]);
+          }catch(e){}
+        }
+      }
+    }
+    flushDirtyKeys(); // push anything that failed to sync last time
+  }
+}
+async function save(key){
+  try{
+    const json = JSON.stringify(DB[key]);
+    if(STORAGE_OK){ localStorage.setItem(LS_PREFIX+key, json); }
+    else{ MEMORY_FALLBACK[key] = json; }
+  }catch(e){
+    STORAGE_OK = false;
+    MEMORY_FALLBACK[key] = JSON.stringify(DB[key]);
+    showStorageWarning();
+    showToast('Could not save to browser storage — using temporary memory only.', true);
+  }
+  pushKeyToSheet(key); // fire-and-forget cloud sync; retried later if it fails
+}
+/* ---------------- Cloud Sync (Google Sheets via Apps Script) ----------------
+   This lets data survive re-installs / lost phones and be shared across
+   devices. localStorage stays as the fast local cache (app still works
+   with no internet); every save is also pushed to a Google Sheet through
+   a small Apps Script "web app" endpoint that the user deploys themselves.
+   See the setup guide for the Apps Script code to paste in. */
+const GSHEET_URL_KEY = 'johuriKhata_gsheet_url';
+const DIRTY_KEY = 'johuriKhata_dirty_keys';
+let SYNC_STATUS = 'unconfigured'; // unconfigured | syncing | synced | offline | error
+
+function getGSheetUrl(){
+  try{ return (localStorage.getItem(GSHEET_URL_KEY) || '').trim(); }catch(e){ return ''; }
+}
+function setGSheetUrlValue(url){
+  try{ localStorage.setItem(GSHEET_URL_KEY, (url||'').trim()); }catch(e){}
+}
+function getDirtyKeys(){
+  try{ return JSON.parse(localStorage.getItem(DIRTY_KEY) || '[]'); }catch(e){ return []; }
+}
+function setDirtyKeys(arr){
+  try{ localStorage.setItem(DIRTY_KEY, JSON.stringify(arr)); }catch(e){}
+}
+function markDirty(key){
+  const d = getDirtyKeys();
+  if(!d.includes(key)){ d.push(key); setDirtyKeys(d); }
+}
+function clearDirty(key){
+  setDirtyKeys(getDirtyKeys().filter(k=>k!==key));
+}
+function setSyncStatus(s){
+  SYNC_STATUS = s;
+  const el = document.getElementById('syncBadge');
+  if(!el) return;
+  const map = {
+    unconfigured: ['☁', 'Cloud sync not set up — go to Settings', 'var(--text-muted)'],
+    syncing:      ['⏳', 'Syncing…', 'var(--accent)'],
+    synced:       ['☁✓', 'Synced', 'var(--success)'],
+    offline:      ['⚠', 'Offline — will sync later', 'var(--danger)'],
+    error:        ['⚠', 'Sync error — will retry', 'var(--danger)']
+  };
+  const [icon,label,color] = map[s] || map.unconfigured;
+  el.innerHTML = `<span style="color:${color};font-weight:700;">${icon} ${label}</span>`;
+}
+async function pushKeyToSheet(key){
+  const url = getGSheetUrl();
+  if(!url){ setSyncStatus('unconfigured'); return false; }
+  try{
+    setSyncStatus('syncing');
+    const res = await fetch(url, {
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'}, // avoids CORS preflight on Apps Script
+      body: JSON.stringify({action:'push', key, value: DB[key]})
+    });
+    const j = await res.json();
+    if(j && j.ok){ clearDirty(key); setSyncStatus('synced'); return true; }
+    throw new Error('bad response');
+  }catch(e){
+    markDirty(key);
+    setSyncStatus(navigator.onLine ? 'error' : 'offline');
+    return false;
+  }
+}
+async function pullAllFromSheet(){
+  const url = getGSheetUrl();
+  if(!url){ setSyncStatus('unconfigured'); return null; }
+  try{
+    setSyncStatus('syncing');
+    const sep = url.includes('?') ? '&' : '?';
+    const res = await fetch(url + sep + 'action=pull');
+    const j = await res.json();
+    if(j && j.ok){ setSyncStatus('synced'); return j.data; }
+    throw new Error('bad response');
+  }catch(e){
+    setSyncStatus(navigator.onLine ? 'error' : 'offline');
+    return null;
+  }
+}
+async function flushDirtyKeys(){
+  const dirty = getDirtyKeys();
+  for(const key of dirty){ await pushKeyToSheet(key); }
+}
+async function pushAllKeysNow(){
+  setSyncStatus('syncing');
+  let allOk = true;
+  for(const key of STORE_KEYS){
+    const ok = await pushKeyToSheet(key);
+    if(!ok) allOk = false;
+  }
+  setSyncStatus(allOk ? 'synced' : (navigator.onLine ? 'error' : 'offline'));
+  return allOk;
+}
+window.addEventListener('online', ()=>{ flushDirtyKeys(); });
+
+function showStorageWarning(){
+  if(document.getElementById('storageWarning')) return;
+  const bar = document.createElement('div');
+  bar.id = 'storageWarning';
+  bar.style.cssText = 'background:#B33A3A;color:#fff;font-size:12.5px;font-weight:700;text-align:center;padding:10px 14px;line-height:1.5;position:sticky;top:0;z-index:300;';
+  bar.innerHTML = "⚠ NOT SAVING — data will disappear when you close this.<br>Open Chrome → address bar → type the file's full <b>file:///…</b> path (not a shared/quick-view link) and reopen from there.";
+  document.body.insertBefore(bar, document.body.firstChild);
+}
+
+/* ---------------- Utils ---------------- */
+function uid(){ return 'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function nextSKU(){ return 'SKU-'+String(DB.counters.skuSeq).padStart(4,'0'); }
+function skuTaken(sku, excludeId){ return DB.products.some(p=> p.sku && p.sku.toLowerCase()===sku.toLowerCase() && p.id!==excludeId); }
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function fmtDate(d){ if(!d) return '-'; const dt=new Date(d); return dt.toLocaleDateString('en-GB'); }
+function money(n){ n = Number(n)||0; return '₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function esc(s){ return (s===undefined||s===null)?'':String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function showToast(msg, isError){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError?' error':'');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(()=>{ t.classList.add('hidden'); }, 2800);
+}
+function openModal(html){
+  document.getElementById('modalBox').innerHTML = html;
+  document.getElementById('modalOverlay').classList.remove('hidden');
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.add('hidden');
+  document.getElementById('modalBox').innerHTML = '';
+}
+document.getElementById('modalOverlay').addEventListener('click', e=>{
+  if(e.target.id==='modalOverlay') closeModal();
+});
+
+/* Indian number to words (rupees) */
+function numToWords(num){
+  num = Math.round(num);
+  if(num===0) return 'Zero Rupees Only';
+  const ones=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  const tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  function two(n){ if(n<20) return ones[n]; return tens[Math.floor(n/10)]+(n%10?' '+ones[n%10]:''); }
+  function three(n){ if(n>99) return ones[Math.floor(n/100)]+' Hundred'+(n%100?' '+two(n%100):''); return two(n); }
+  let crore=Math.floor(num/10000000); num%=10000000;
+  let lakh=Math.floor(num/100000); num%=100000;
+  let thousand=Math.floor(num/1000); num%=1000;
+  let rest=num;
+  let parts=[];
+  if(crore) parts.push(three(crore)+' Crore');
+  if(lakh) parts.push(three(lakh)+' Lakh');
+  if(thousand) parts.push(three(thousand)+' Thousand');
+  if(rest) parts.push(three(rest));
+  return parts.join(' ')+' Rupees Only';
+}
+
+/* ---------------- Navigation ---------------- */
+const NAV = [
+  {group:'Overview', items:[
+    {id:'dashboard', label:'Dashboard', icon:'◆'}
+  ]},
+  {group:'Sales', items:[
+    {id:'sale', label:'New Sale Invoice', icon:'✎'},
+    {id:'invoices', label:'All Invoices', icon:'▤'}
+  ]},
+  {group:'Purchase', items:[
+    {id:'purchase', label:'New Purchase', icon:'✎'},
+    {id:'purchases', label:'Purchase History', icon:'▤'}
+  ]},
+  {group:'Records', items:[
+    {id:'products', label:'Products & Stock', icon:'◈'},
+    {id:'customers', label:'Customers', icon:'☺'},
+    {id:'suppliers', label:'Suppliers', icon:'⚒'}
+  ]},
+  {group:'Reports', items:[
+    {id:'gst', label:'GST Return Summary', icon:'Σ'}
+  ]},
+  {group:'Settings', items:[
+    {id:'settings', label:'Business Info', icon:'⚙'}
+  ]}
+];
+let currentView='dashboard';
+
+function renderNav(){
+  const nav = document.getElementById('navList');
+  nav.innerHTML = NAV.map(g=>`
+    <div class="nav-group-label">${g.group}</div>
+    ${g.items.map(it=>`
+      <div class="nav-item ${currentView===it.id?'active':''}" data-view="${it.id}">
+        <span class="nav-icon">${it.icon}</span><span>${it.label}</span>
+      </div>`).join('')}
+  `).join('');
+  nav.querySelectorAll('.nav-item').forEach(el=>{
+    el.addEventListener('click', ()=>{ showView(el.dataset.view); closeSidebar(); });
+  });
+}
+
+function openSidebar(){
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sidebarBackdrop').classList.add('show');
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarBackdrop').classList.remove('show');
+}
+document.getElementById('hamburgerBtn').addEventListener('click', ()=>{
+  const sb = document.getElementById('sidebar');
+  if(sb.classList.contains('open')) closeSidebar(); else openSidebar();
+});
+document.getElementById('sidebarBackdrop').addEventListener('click', closeSidebar);
+
+const TITLES = {dashboard:'Dashboard', sale:'New Sale Invoice', invoices:'All Invoices', purchase:'New Purchase Entry', purchases:'Purchase History', products:'Products & Stock', customers:'Customer List', suppliers:'Supplier List', gst:'GST Return Summary', settings:'Business Info & Settings'};
+
+function showView(id){
+  currentView = id;
+  document.getElementById('pageTitle').textContent = TITLES[id] || '';
+  renderNav();
+  const c = document.getElementById('content');
+  if(id==='dashboard') return renderDashboard(c);
+  if(id==='products') return renderProducts(c);
+  if(id==='customers') return renderCustomers(c);
+  if(id==='suppliers') return renderSuppliers(c);
+  if(id==='purchase') return renderPurchaseForm(c);
+  if(id==='purchases') return renderPurchasesHistory(c);
+  if(id==='gst') return renderGSTSummary(c);
+  if(id==='sale') return renderSaleForm(c);
+  if(id==='invoices') return renderInvoices(c);
+  if(id==='settings') return renderSettings(c);
+}
+
+/* ================= DASHBOARD ================= */
+function renderDashboard(c){
+  const products = DB.products, sales = DB.sales;
+  const stockValue = products.reduce((s,p)=> s + (Number(p.stock)||0)*(Number(p.purchasePrice)||0), 0);
+  const stockRetailValue = products.reduce((s,p)=> s + (Number(p.stock)||0)*(Number(p.sellingPrice)||0), 0);
+  const lowStock = products.filter(p=> (Number(p.stock)||0) <= (Number(p.reorderLevel)||0));
+  const today = todayStr();
+  const todaySales = sales.filter(s=> s.date===today).reduce((s,x)=>s+x.grandTotal,0);
+  const thisMonth = today.slice(0,7);
+  const monthSales = sales.filter(s=> s.date && s.date.slice(0,7)===thisMonth).reduce((s,x)=>s+x.grandTotal,0);
+  const recent = [...sales].sort((a,b)=> b.createdAt-a.createdAt).slice(0,6);
+  const totalDue = sales.reduce((s,x)=> s + (Number(x.dueAmount)||0), 0);
+  const unpaidCount = sales.filter(x=> (Number(x.dueAmount)||0) > 0).length;
+
+  c.innerHTML = `
+    <div class="grid-cards">
+      <div class="card"><div class="stat-label">Total Products</div><div class="stat-value">${products.length}</div><div class="stat-sub">${lowStock.length} low on stock</div></div>
+      <div class="card"><div class="stat-label">Stock Value (Cost Price)</div><div class="stat-value gold">${money(stockValue)}</div><div class="stat-sub">Approx. ${money(stockRetailValue)} at selling price</div></div>
+      <div class="card"><div class="stat-label">Today's Sales</div><div class="stat-value">${money(todaySales)}</div><div class="stat-sub">${fmtDate(today)}</div></div>
+      <div class="card"><div class="stat-label">This Month's Sales</div><div class="stat-value">${money(monthSales)}</div><div class="stat-sub">Total customers: ${DB.customers.length}</div></div>
+    </div>
+    <div class="grid-cards">
+      <div class="card"><div class="stat-label">Outstanding (Due)</div><div class="stat-value" style="color:var(--danger)">${money(totalDue)}</div><div class="stat-sub">${unpaidCount} invoice(s) with balance due</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Low Stock Alerts</h3><button class="btn btn-sm btn-outline" data-go="products">View All Products</button></div>
+      <div class="panel-body">
+        ${lowStock.length===0 ? `<div class="empty-state">All product stock levels are healthy ✓</div>` : `
+        <div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Current Stock</th><th>Reorder Level</th></tr></thead><tbody>
+          ${lowStock.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.category)}</td><td><span class="tag tag-low">${p.stock} ${esc(p.unit)}</span></td><td>${p.reorderLevel}</td></tr>`).join('')}
+        </tbody></table></div>`}
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Recent Invoices</h3><button class="btn btn-sm btn-primary" data-go="sale">+ New Invoice</button></div>
+      <div class="panel-body">
+        ${recent.length===0 ? `<div class="empty-state"><div class="big">🧾</div>No invoices created yet</div>` : `
+        <div class="table-wrap"><table><thead><tr><th>Invoice No.</th><th>Date</th><th>Customer</th><th>Total</th></tr></thead><tbody>
+        ${recent.map(s=>`<tr><td>${s.invoiceNo}</td><td>${fmtDate(s.date)}</td><td>${esc(s.customerName)}</td><td>${money(s.grandTotal)}</td></tr>`).join('')}
+        </tbody></table></div>`}
+      </div>
+    </div>
+  `;
+  c.querySelectorAll('[data-go]').forEach(b=> b.addEventListener('click', ()=> showView(b.dataset.go)));
+}
+
+/* ================= PRODUCTS ================= */
+function renderProducts(c, filter=''){
+  const list = DB.products.filter(p => !filter || p.name.toLowerCase().includes(filter.toLowerCase()) || (p.category||'').toLowerCase().includes(filter.toLowerCase()) || (p.sku||'').toLowerCase().includes(filter.toLowerCase()));
+  c.innerHTML = `
+    <div class="search-bar">
+      <input type="text" id="prodSearch" placeholder="Search by name, SKU, or category…" value="${esc(filter)}">
+      <button class="btn btn-primary" id="addProdBtn">+ New Product</button>
+      <button class="btn btn-outline" id="printAllBarcodesBtn">🏷 Print All Barcodes</button>
+      <select id="bulkLabelSize" style="max-width:260px;">${labelSizeOptions('50x25')}</select>
+    </div>
+    <div class="panel">
+      <div class="table-wrap">
+      ${list.length===0? `<div class="empty-state"><div class="big">◈</div>No products yet. Add one above.</div>` : `
+      <table class="responsive-cards"><thead><tr>
+        <th>SKU</th><th>Name</th><th>Category</th><th>HSN</th><th>Unit</th><th>Cost Price</th><th>Selling Price</th><th>GST%</th><th>Stock</th><th></th>
+      </tr></thead><tbody>
+      ${list.map(p=>{
+        const low = (Number(p.stock)||0) <= (Number(p.reorderLevel)||0);
+        return `<tr>
+          <td data-label="SKU"><span class="tag tag-muted">${esc(p.sku||'-')}</span></td>
+          <td data-label="Name"><b>${esc(p.name)}</b></td>
+          <td data-label="Category">${esc(p.category)}</td>
+          <td data-label="HSN">${esc(p.hsn)}</td>
+          <td data-label="Unit">${esc(p.unit)}</td>
+          <td data-label="Cost Price">${money(p.purchasePrice)}</td>
+          <td data-label="Selling Price">${money(p.sellingPrice)}</td>
+          <td data-label="GST%">${p.gst}%</td>
+          <td data-label="Stock"><span class="tag ${low?'tag-low':'tag-ok'}">${p.stock} ${esc(p.unit)}</span></td>
+          <td class="row-actions">
+            <button class="btn btn-sm btn-outline" data-barcode="${p.id}">🏷 Barcode</button>
+            <button class="btn btn-sm btn-outline" data-edit="${p.id}">Edit</button>
+            <button class="btn btn-sm btn-danger" data-del="${p.id}">Delete</button>
+          </td>
+        </tr>`;
+      }).join('')}
+      </tbody></table>`}
+      </div>
+    </div>
+  `;
+  document.getElementById('prodSearch').addEventListener('input', e=> renderProducts(c, e.target.value));
+  document.getElementById('addProdBtn').addEventListener('click', ()=> openProductModal());
+  document.getElementById('printAllBarcodesBtn').addEventListener('click', ()=> printAllBarcodes(list, document.getElementById('bulkLabelSize').value));
+  c.querySelectorAll('[data-barcode]').forEach(b=> b.addEventListener('click', ()=> openBarcodeModal(b.dataset.barcode)));
+  c.querySelectorAll('[data-edit]').forEach(b=> b.addEventListener('click', ()=> openProductModal(b.dataset.edit)));
+  c.querySelectorAll('[data-del]').forEach(b=> b.addEventListener('click', async ()=>{
+    if(confirm('Delete this product?')){
+      DB.products = DB.products.filter(p=>p.id!==b.dataset.del);
+      await save('products'); renderProducts(document.getElementById('content'));
+      showToast('Product deleted');
+    }
+  }));
+}
+
+/* ================= BARCODES ================= */
+const LABEL_SIZES = [
+  {key:'50x25', label:'50mm × 25mm (Most common thermal label)', w:50, h:25},
+  {key:'40x30', label:'40mm × 30mm', w:40, h:30},
+  {key:'38x25', label:'38mm × 25mm (Small label)', w:38, h:25},
+  {key:'50x30', label:'50mm × 30mm', w:50, h:30},
+  {key:'grid', label:'A4 Sheet (multiple per page, regular printer)', w:0, h:0}
+];
+function labelSizeOptions(selected){
+  return LABEL_SIZES.map(s=>`<option value="${s.key}" ${selected===s.key?'selected':''}>${s.label}</option>`).join('');
+}
+function makeSvgResponsive(svgEl){
+  if(!svgEl) return;
+  const w = svgEl.getAttribute('width'), h = svgEl.getAttribute('height');
+  if(w && h){
+    svgEl.setAttribute('viewBox', `0 0 ${parseFloat(w)} ${parseFloat(h)}`);
+    svgEl.removeAttribute('width');
+    svgEl.removeAttribute('height');
+  }
+}
+function setPrintPageSize(sizeKey){
+  let styleTag = document.getElementById('dynPageSize');
+  if(!styleTag){
+    styleTag = document.createElement('style');
+    styleTag.id = 'dynPageSize';
+    document.head.appendChild(styleTag);
+  }
+  const size = LABEL_SIZES.find(s=>s.key===sizeKey);
+  if(size && size.w && size.h){
+    styleTag.textContent = `@media print { @page { size: ${size.w}mm ${size.h}mm; margin: 0mm; } }`;
+  }else{
+    styleTag.textContent = `@media print { @page { size: auto; margin: 10mm; } }`;
+  }
+}
+
+function openBarcodeModal(id){
+  const p = DB.products.find(x=>x.id===id);
+  if(!p) return;
+  if(!p.sku){ showToast('This product has no SKU to generate a barcode from', true); return; }
+  openModal(`
+    <div class="modal-head"><h3>Barcode — ${esc(p.name)}</h3><button class="modal-close" id="mClose">&times;</button></div>
+    <div class="modal-body">
+      <div class="barcode-preview-box">
+        <div style="font-weight:700;margin-bottom:4px;">${esc(p.name)}</div>
+        <svg id="barcodePreview"></svg>
+        <div style="color:var(--primary-dark);font-weight:700;">${money(p.sellingPrice)}</div>
+      </div>
+      <div class="form-grid" style="margin-top:14px;">
+        <div class="field">
+          <label>Label / Printer Size</label>
+          <select id="labelSizeModal">${labelSizeOptions('50x25')}</select>
+        </div>
+        <div class="field">
+          <label>Number of Copies</label>
+          <input type="number" id="barcodeCopies" min="1" value="1">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-outline" id="mCancel">Close</button>
+        <button class="btn btn-outline" id="downloadPngBtn">⬇ Download PNG</button>
+        <button class="btn btn-gold" id="printOneBarcodeBtn">Print Label(s)</button>
+      </div>
+    </div>
+  `);
+  try{
+    JsBarcode("#barcodePreview", p.sku, {format:"CODE128", displayValue:true, fontSize:14, width:2, height:55, margin:8});
+    makeSvgResponsive(document.getElementById('barcodePreview'));
+  }catch(e){
+    document.getElementById('barcodePreview').outerHTML = '<p style="color:var(--danger)">Could not generate barcode for this SKU.</p>';
+  }
+  document.getElementById('mClose').onclick = closeModal;
+  document.getElementById('mCancel').onclick = closeModal;
+  document.getElementById('downloadPngBtn').onclick = ()=> downloadBarcodePNG(p);
+  document.getElementById('printOneBarcodeBtn').onclick = ()=>{
+    const sizeKey = document.getElementById('labelSizeModal').value;
+    const copies = Math.max(1, parseInt(document.getElementById('barcodeCopies').value)||1);
+    printAllBarcodes(Array.from({length:copies}, ()=>p), sizeKey);
+  };
+}
+
+function downloadBarcodePNG(p){
+  try{
+    const canvas = document.createElement('canvas');
+    JsBarcode(canvas, p.sku, {format:'CODE128', displayValue:true, fontSize:22, width:3, height:90, margin:14});
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `barcode-${p.sku}.png`;
+    a.click();
+  }catch(e){
+    showToast('Could not generate PNG for this SKU', true);
+  }
+}
+
+function printAllBarcodes(products, sizeKey){
+  sizeKey = sizeKey || 'grid';
+  const withSku = products.filter(p=>p.sku);
+  if(withSku.length===0){ showToast('No products with an SKU to print', true); return; }
+  const set = DB.settings;
+  setPrintPageSize(sizeKey);
+
+  if(sizeKey === 'grid'){
+    const labelsHtml = withSku.map((p,i)=>`
+      <div class="barcode-label">
+        <div class="bl-biz">${esc(set.bizName)}</div>
+        <div class="bl-name">${esc(p.name)}</div>
+        <svg id="bcLabel${i}"></svg>
+        <div class="bl-price">${money(p.sellingPrice)}</div>
+      </div>
+    `).join('');
+    document.getElementById('printArea').innerHTML = `<div class="barcode-labels-grid">${labelsHtml}</div>`;
+    withSku.forEach((p,i)=>{
+      try{ JsBarcode(`#bcLabel${i}`, p.sku, {format:"CODE128", displayValue:true, fontSize:11, width:1.6, height:40, margin:2}); }catch(e){}
+    });
+  }else{
+    const labelsHtml = withSku.map((p,i)=>`
+      <div class="barcode-label-single">
+        <div class="bl-biz">${esc(set.bizName)}</div>
+        <div class="bl-name">${esc(p.name)}</div>
+        <svg id="bcLabel${i}"></svg>
+        <div class="bl-price">${money(p.sellingPrice)}</div>
+      </div>
+    `).join('');
+    document.getElementById('printArea').innerHTML = `<div class="barcode-labels-thermal">${labelsHtml}</div>`;
+    withSku.forEach((p,i)=>{
+      try{
+        JsBarcode(`#bcLabel${i}`, p.sku, {format:"CODE128", displayValue:true, fontSize:11, width:1.8, height:38, margin:2});
+        makeSvgResponsive(document.getElementById(`bcLabel${i}`));
+      }catch(e){}
+    });
+  }
+  setTimeout(()=> window.print(), 150);
+}
+
+/* ================= BARCODE SCANNER ================= */
+function openScanner(onDetected){
+  openModal(`
+    <div class="modal-head"><h3>Scan Barcode</h3><button class="modal-close" id="mClose">&times;</button></div>
+    <div class="modal-body">
+      <div id="scannerContainer"></div>
+      <p class="hint" id="scanHint">Point the camera at the barcode printed on the product.</p>
+      <div class="form-actions"><button class="btn btn-outline" id="mCancel">Cancel</button></div>
+    </div>
+  `);
+  if(typeof Html5Qrcode === 'undefined'){
+    document.getElementById('scanHint').textContent = 'Scanner library could not load (needs internet the first time). Please select the product manually.';
+    document.getElementById('mClose').onclick = closeModal;
+    document.getElementById('mCancel').onclick = closeModal;
+    return;
+  }
+  const html5Qr = new Html5Qrcode('scannerContainer', {
+    formatsToSupport: [
+      Html5QrcodeSupportedFormats.CODE_128,
+      Html5QrcodeSupportedFormats.EAN_13,
+      Html5QrcodeSupportedFormats.EAN_8,
+      Html5QrcodeSupportedFormats.UPC_A,
+      Html5QrcodeSupportedFormats.UPC_E,
+      Html5QrcodeSupportedFormats.CODE_39,
+      Html5QrcodeSupportedFormats.CODABAR,
+      Html5QrcodeSupportedFormats.ITF,
+      Html5QrcodeSupportedFormats.QR_CODE
+    ]
+  });
+  let stopped = false;
+  function stopScanner(){
+    if(stopped) return;
+    stopped = true;
+    html5Qr.stop().then(()=>html5Qr.clear()).catch(()=>{});
+  }
+  document.getElementById('mClose').onclick = ()=>{ stopScanner(); closeModal(); };
+  document.getElementById('mCancel').onclick = ()=>{ stopScanner(); closeModal(); };
+  html5Qr.start(
+    { facingMode: 'environment' },
+    { fps: 10, qrbox: { width: 250, height: 150 } },
+    (decodedText)=>{
+      stopScanner();
+      closeModal();
+      onDetected(decodedText);
+    },
+    ()=>{ /* ignore per-frame no-match noise */ }
+  ).catch(err=>{
+    const hint = document.getElementById('scanHint');
+    if(hint) hint.textContent = "Couldn't access the camera. Allow camera permission, and make sure this file is opened via file:// or https:// (not a content:// quick-view). You can still pick the product manually.";
+  });
+}
+
+
+function openProductModal(id){
+  const p = id ? DB.products.find(x=>x.id===id) : null;
+  openModal(`
+    <div class="modal-head"><h3>${p?'Edit Product':'New Product'}</h3><button class="modal-close" id="mClose">&times;</button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field field-full"><label>Product Name *</label><input id="f_name" value="${esc(p?.name)}" placeholder="e.g. Kundan Necklace Set"></div>
+        <div class="field"><label>SKU / Product ID</label><input id="f_sku" value="${esc(p?.sku ?? nextSKU())}"></div>
+        <div class="field"><label>Category</label><select id="f_cat">${allCategories().map(cc=>`<option ${p?.category===cc?'selected':''}>${cc}</option>`).join('')}<option value="__addnew__">+ Add New Category</option></select></div>
+        <div class="field"><label>HSN Code</label><input id="f_hsn" value="${esc(p?.hsn ?? '7117')}"></div>
+        <div class="field"><label>Unit</label><select id="f_unit">${UNITS.map(u=>`<option ${p?.unit===u?'selected':''}>${u}</option>`).join('')}</select></div>
+        <div class="field"><label>Cost Price (per unit)</label><input id="f_pp" type="number" step="0.01" value="${p?.purchasePrice ?? ''}"></div>
+        <div class="field"><label>Selling Price (per unit)</label><input id="f_sp" type="number" step="0.01" value="${p?.sellingPrice ?? ''}"></div>
+        <div class="field"><label>GST %</label><input id="f_gst" type="number" step="0.01" value="${p?.gst ?? 3}"></div>
+        <div class="field"><label>${p?'Current Stock':'Opening Stock'}</label><input id="f_stock" type="number" step="1" value="${p?.stock ?? 0}"></div>
+        <div class="field"><label>Reorder Level</label><input id="f_reorder" type="number" step="1" value="${p?.reorderLevel ?? 5}"></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-outline" id="mCancel">Cancel</button>
+        <button class="btn btn-primary" id="mSave">Save</button>
+      </div>
+    </div>
+  `);
+  document.getElementById('mClose').onclick = closeModal;
+  document.getElementById('mCancel').onclick = closeModal;
+  document.getElementById('f_cat').addEventListener('change', async (e)=>{
+    if(e.target.value !== '__addnew__') return;
+    const name = prompt('Enter new category name:');
+    const sel = e.target;
+    if(name && name.trim()){
+      const clean = name.trim();
+      if(!allCategories().includes(clean)){
+        DB.settings.customCategories = DB.settings.customCategories || [];
+        DB.settings.customCategories.push(clean);
+        await save('settings');
+        showToast('Category added: '+clean);
+      }
+      const opt = document.createElement('option');
+      opt.value = clean; opt.textContent = clean;
+      sel.insertBefore(opt, sel.querySelector('option[value="__addnew__"]'));
+      sel.value = clean;
+    }else{
+      sel.value = (p && p.category) ? p.category : CATEGORIES[0];
+    }
+  });
+  document.getElementById('mSave').onclick = async ()=>{
+    const name = document.getElementById('f_name').value.trim();
+    if(!name){ showToast('Please enter a product name', true); return; }
+    let sku = document.getElementById('f_sku').value.trim();
+    if(!sku) sku = nextSKU();
+    if(skuTaken(sku, p?p.id:null)){ showToast('This SKU is already used by another product', true); return; }
+    const isNewSku = !p || p.sku!==sku;
+    const obj = {
+      id: p?p.id:uid(),
+      sku,
+      name,
+      category: document.getElementById('f_cat').value,
+      hsn: document.getElementById('f_hsn').value.trim(),
+      unit: document.getElementById('f_unit').value,
+      purchasePrice: parseFloat(document.getElementById('f_pp').value)||0,
+      sellingPrice: parseFloat(document.getElementById('f_sp').value)||0,
+      gst: parseFloat(document.getElementById('f_gst').value)||0,
+      stock: parseFloat(document.getElementById('f_stock').value)||0,
+      reorderLevel: parseFloat(document.getElementById('f_reorder').value)||0,
+    };
+    if(p){ DB.products = DB.products.map(x=> x.id===p.id?obj:x); }
+    else{ DB.products.push(obj); }
+    if(!p && sku===nextSKU()) DB.counters.skuSeq++;
+    await save('products');
+    if(!p) await save('counters');
+    closeModal();
+    renderProducts(document.getElementById('content'));
+    showToast('Product saved');
+  };
+}
+
+/* ================= CUSTOMERS ================= */
+function renderCustomers(c, filter=''){
+  const list = DB.customers.filter(x=> !filter || x.name.toLowerCase().includes(filter.toLowerCase()) || (x.phone||'').includes(filter));
+  c.innerHTML = `
+    <div class="search-bar">
+      <input type="text" id="custSearch" placeholder="Search customers…" value="${esc(filter)}">
+      <button class="btn btn-primary" id="addCustBtn">+ New Customer</button>
+    </div>
+    <div class="panel"><div class="table-wrap">
+      ${list.length===0?`<div class="empty-state"><div class="big">☺</div>No customers yet.</div>`:`
+      <table class="responsive-cards"><thead><tr><th>Name</th><th>Phone</th><th>State</th><th>GSTIN</th><th>Type</th><th></th></tr></thead><tbody>
+      ${list.map(x=>`<tr>
+        <td data-label="Name"><b>${esc(x.name)}</b><br><span style="color:var(--text-muted);font-size:12px">${esc(x.address||'')}</span></td>
+        <td data-label="Phone">${esc(x.phone)}</td><td data-label="State">${esc(x.state)}</td><td data-label="GSTIN">${esc(x.gstin||'-')}</td>
+        <td data-label="Type"><span class="tag tag-muted">${esc(x.type)}</span></td>
+        <td class="row-actions">
+          <button class="btn btn-sm btn-outline" data-edit="${x.id}">Edit</button>
+          <button class="btn btn-sm btn-danger" data-del="${x.id}">Delete</button>
+        </td>
+      </tr>`).join('')}
+      </tbody></table>`}
+    </div></div>
+  `;
+  document.getElementById('custSearch').addEventListener('input', e=> renderCustomers(c, e.target.value));
+  document.getElementById('addCustBtn').addEventListener('click', ()=> openCustomerModal());
+  c.querySelectorAll('[data-edit]').forEach(b=> b.addEventListener('click', ()=> openCustomerModal(b.dataset.edit)));
+  c.querySelectorAll('[data-del]').forEach(b=> b.addEventListener('click', async ()=>{
+    if(confirm('Delete this customer?')){
+      DB.customers = DB.customers.filter(x=>x.id!==b.dataset.del);
+      await save('customers'); renderCustomers(document.getElementById('content'));
+      showToast('Customer deleted');
+    }
+  }));
+}
+
+function openCustomerModal(id, onDone){
+  const x = id ? DB.customers.find(c=>c.id===id) : null;
+  openModal(`
+    <div class="modal-head"><h3>${x?'Edit Customer':'New Customer'}</h3><button class="modal-close" id="mClose">&times;</button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field field-full"><label>Name *</label><input id="f_name" value="${esc(x?.name)}"></div>
+        <div class="field"><label>Phone</label><input id="f_phone" value="${esc(x?.phone)}"></div>
+        <div class="field"><label>Type</label><select id="f_type"><option ${x?.type==='Retail'?'selected':''}>Retail</option><option ${x?.type==='Wholesale'?'selected':''}>Wholesale</option></select></div>
+        <div class="field"><label>State</label><select id="f_state">${STATES.map(s=>`<option ${x?.state===s?'selected':''}>${s}</option>`).join('')}</select></div>
+        <div class="field"><label>GSTIN (if any)</label><input id="f_gstin" value="${esc(x?.gstin)}"></div>
+        <div class="field field-full"><label>Address</label><textarea id="f_addr" rows="2">${esc(x?.address)}</textarea></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-outline" id="mCancel">Cancel</button>
+        <button class="btn btn-primary" id="mSave">Save</button>
+      </div>
+    </div>
+  `);
+  document.getElementById('mClose').onclick = closeModal;
+  document.getElementById('mCancel').onclick = closeModal;
+  document.getElementById('mSave').onclick = async ()=>{
+    const name = document.getElementById('f_name').value.trim();
+    if(!name){ showToast('Please enter a customer name', true); return; }
+    const obj = {
+      id: x?x.id:uid(), name,
+      phone: document.getElementById('f_phone').value.trim(),
+      type: document.getElementById('f_type').value,
+      state: document.getElementById('f_state').value,
+      gstin: document.getElementById('f_gstin').value.trim(),
+      address: document.getElementById('f_addr').value.trim(),
+    };
+    if(x){ DB.customers = DB.customers.map(c=>c.id===x.id?obj:c); }
+    else{ DB.customers.push(obj); }
+    await save('customers');
+    closeModal();
+    if(onDone) onDone(obj); else renderCustomers(document.getElementById('content'));
+    showToast('Customer saved');
+  };
+}
+
+/* ================= SUPPLIERS ================= */
+function renderSuppliers(c, filter=''){
+  const list = DB.suppliers.filter(x=> !filter || x.name.toLowerCase().includes(filter.toLowerCase()));
+  c.innerHTML = `
+    <div class="search-bar">
+      <input type="text" id="supSearch" placeholder="Search suppliers…" value="${esc(filter)}">
+      <button class="btn btn-primary" id="addSupBtn">+ New Supplier</button>
+    </div>
+    <div class="panel"><div class="table-wrap">
+      ${list.length===0?`<div class="empty-state"><div class="big">⚒</div>No suppliers yet.</div>`:`
+      <table class="responsive-cards"><thead><tr><th>Name</th><th>Phone</th><th>Address</th><th>GSTIN</th><th></th></tr></thead><tbody>
+      ${list.map(x=>`<tr>
+        <td data-label="Name"><b>${esc(x.name)}</b></td><td data-label="Phone">${esc(x.phone)}</td><td data-label="Address">${esc(x.address)}</td><td data-label="GSTIN">${esc(x.gstin||'-')}</td>
+        <td class="row-actions">
+          <button class="btn btn-sm btn-outline" data-edit="${x.id}">Edit</button>
+          <button class="btn btn-sm btn-danger" data-del="${x.id}">Delete</button>
+        </td>
+      </tr>`).join('')}
+      </tbody></table>`}
+    </div></div>
+  `;
+  document.getElementById('supSearch').addEventListener('input', e=> renderSuppliers(c, e.target.value));
+  document.getElementById('addSupBtn').addEventListener('click', ()=> openSupplierModal());
+  c.querySelectorAll('[data-edit]').forEach(b=> b.addEventListener('click', ()=> openSupplierModal(b.dataset.edit)));
+  c.querySelectorAll('[data-del]').forEach(b=> b.addEventListener('click', async ()=>{
+    if(confirm('Delete this supplier?')){
+      DB.suppliers = DB.suppliers.filter(x=>x.id!==b.dataset.del);
+      await save('suppliers'); renderSuppliers(document.getElementById('content'));
+      showToast('Supplier deleted');
+    }
+  }));
+}
+
+function openSupplierModal(id, onDone){
+  const x = id ? DB.suppliers.find(s=>s.id===id) : null;
+  openModal(`
+    <div class="modal-head"><h3>${x?'Edit Supplier':'New Supplier'}</h3><button class="modal-close" id="mClose">&times;</button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field field-full"><label>Name *</label><input id="f_name" value="${esc(x?.name)}"></div>
+        <div class="field"><label>Phone</label><input id="f_phone" value="${esc(x?.phone)}"></div>
+        <div class="field"><label>GSTIN</label><input id="f_gstin" value="${esc(x?.gstin)}"></div>
+        <div class="field field-full"><label>Address</label><textarea id="f_addr" rows="2">${esc(x?.address)}</textarea></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-outline" id="mCancel">Cancel</button>
+        <button class="btn btn-primary" id="mSave">Save</button>
+      </div>
+    </div>
+  `);
+  document.getElementById('mClose').onclick = closeModal;
+  document.getElementById('mCancel').onclick = closeModal;
+  document.getElementById('mSave').onclick = async ()=>{
+    const name = document.getElementById('f_name').value.trim();
+    if(!name){ showToast('Please enter a supplier name', true); return; }
+    const obj = {
+      id: x?x.id:uid(), name,
+      phone: document.getElementById('f_phone').value.trim(),
+      gstin: document.getElementById('f_gstin').value.trim(),
+      address: document.getElementById('f_addr').value.trim(),
+    };
+    if(x){ DB.suppliers = DB.suppliers.map(s=>s.id===x.id?obj:s); }
+    else{ DB.suppliers.push(obj); }
+    await save('suppliers');
+    closeModal();
+    if(onDone) onDone(obj); else renderSuppliers(document.getElementById('content'));
+    showToast('Supplier saved');
+  };
+}
+
+/* ================= PURCHASE ENTRY ================= */
+let purchaseItems = [];
+let purchaseSupplierId = '';
+
+function renderPurchaseForm(c){
+  purchaseItems = [];
+  purchaseSupplierId = '';
+  c.innerHTML = `
+    <div class="panel">
+      <div class="panel-body">
+        <div class="form-grid">
+          <div class="field">
+            <label>Supplier *</label>
+            <select id="pSupplier">
+              <option value="">-- Select supplier --</option>
+              ${DB.suppliers.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>&nbsp;</label><button class="btn btn-outline" id="pAddSupplier" type="button">+ New Supplier</button></div>
+          <div class="field"><label>Date</label><input type="date" id="pDate" value="${todayStr()}"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Add Product Line</h3></div>
+      <div class="panel-body">
+        <div class="line-add">
+          <div class="field">
+            <label>Product</label>
+            <select id="lp_product">
+              <option value="">-- Select product --</option>
+              ${DB.products.map(p=>`<option value="${p.id}">${p.sku?"["+esc(p.sku)+"] ":""}${esc(p.name)} (Stock: ${p.stock})</option>`).join('')}
+              <option value="__new__">+ New Product</option>
+            </select>
+          </div>
+          <div class="field"><label>Quantity</label><input type="number" id="lp_qty" value="1" min="1"></div>
+          <div class="field"><label>Rate (per unit)</label><input type="number" id="lp_rate" step="0.01"></div>
+          <div class="field"><label>GST %</label><input type="number" id="lp_gst" step="0.01" value="3"></div>
+          <div class="field"><button class="btn btn-outline" id="scanBtnPurchase" type="button">📷 Scan Barcode</button></div>
+          <div class="field"><button class="btn btn-gold" id="addLineBtn" type="button">+ Add</button></div>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Product</th><th>Qty</th><th>Rate</th><th>GST</th><th>Line Total</th><th></th></tr></thead>
+          <tbody id="purchaseLinesBody"><tr><td colspan="6" style="text-align:center;color:var(--text-muted)">No items added yet</td></tr></tbody></table>
+        </div>
+        <div class="totals-box" id="purchaseTotals" style="margin-top:14px;"></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="savePurchaseBtn">Save Purchase & Update Stock</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('pSupplier').addEventListener('change', e=> purchaseSupplierId = e.target.value);
+  document.getElementById('pAddSupplier').addEventListener('click', ()=>{
+    openSupplierModal(null, (newSup)=>{
+      renderPurchaseForm(c);
+      setTimeout(()=>{ document.getElementById('pSupplier').value = newSup.id; purchaseSupplierId = newSup.id; }, 0);
+    });
+  });
+
+  document.getElementById('lp_product').addEventListener('change', e=>{
+    if(e.target.value==='__new__'){
+      openProductModal(null);
+      const origSave = document.getElementById('mSave');
+      if(origSave){
+        origSave.addEventListener('click', ()=> setTimeout(()=> renderPurchaseForm(c), 150));
+      }
+      e.target.value='';
+      return;
+    }
+    const p = DB.products.find(x=>x.id===e.target.value);
+    if(p){
+      document.getElementById('lp_rate').value = p.purchasePrice || '';
+      document.getElementById('lp_gst').value = p.gst || 0;
+    }
+  });
+
+  document.getElementById('addLineBtn').addEventListener('click', ()=>{
+    const pid = document.getElementById('lp_product').value;
+    if(!pid || pid==='__new__'){ showToast('Please select a product', true); return; }
+    const p = DB.products.find(x=>x.id===pid);
+    const qty = parseFloat(document.getElementById('lp_qty').value)||0;
+    const rate = parseFloat(document.getElementById('lp_rate').value)||0;
+    const gst = parseFloat(document.getElementById('lp_gst').value)||0;
+    if(qty<=0){ showToast('Please enter a valid quantity', true); return; }
+    purchaseItems.push({productId:p.id, name:p.name, sku:p.sku, unit:p.unit, qty, rate, gst});
+    renderPurchaseLines();
+  });
+
+  document.getElementById('scanBtnPurchase').addEventListener('click', ()=>{
+    openScanner((code)=>{
+      const p = DB.products.find(x=> x.sku && x.sku.toLowerCase()===code.toLowerCase());
+      if(!p){ showToast('No product found for barcode: '+code, true); return; }
+      const sel = document.getElementById('lp_product');
+      sel.value = p.id;
+      sel.dispatchEvent(new Event('change'));
+      document.getElementById('lp_qty').focus();
+      showToast('Scanned: '+p.name);
+    });
+  });
+
+  document.getElementById('savePurchaseBtn').addEventListener('click', savePurchase);
+  renderPurchaseLines();
+}
+
+function renderPurchaseLines(){
+  const body = document.getElementById('purchaseLinesBody');
+  if(purchaseItems.length===0){
+    body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted)">No items added yet</td></tr>`;
+  }else{
+    body.innerHTML = purchaseItems.map((it,idx)=>{
+      const lineTotal = it.qty*it.rate;
+      const lineGst = lineTotal*it.gst/100;
+      return `<tr>
+        <td>${esc(it.name)}</td><td>${it.qty} ${esc(it.unit)}</td><td>${money(it.rate)}</td><td>${it.gst}%</td>
+        <td>${money(lineTotal+lineGst)}</td>
+        <td><button class="btn btn-sm btn-danger" data-rm="${idx}">✕</button></td>
+      </tr>`;
+    }).join('');
+    body.querySelectorAll('[data-rm]').forEach(b=> b.addEventListener('click', ()=>{
+      purchaseItems.splice(parseInt(b.dataset.rm),1);
+      renderPurchaseLines();
+    }));
+  }
+  const subtotal = purchaseItems.reduce((s,it)=>s+it.qty*it.rate,0);
+  const gstTotal = purchaseItems.reduce((s,it)=>s+it.qty*it.rate*it.gst/100,0);
+  document.getElementById('purchaseTotals').innerHTML = `
+    <div class="trow"><span>Subtotal</span><span>${money(subtotal)}</span></div>
+    <div class="trow"><span>Total GST</span><span>${money(gstTotal)}</span></div>
+    <div class="trow grand"><span>Grand Total</span><span>${money(subtotal+gstTotal)}</span></div>
+  `;
+}
+
+async function savePurchase(){
+  if(!purchaseSupplierId){ showToast('Please select a supplier', true); return; }
+  if(purchaseItems.length===0){ showToast('Please add at least one product', true); return; }
+  const supplier = DB.suppliers.find(s=>s.id===purchaseSupplierId);
+  const subtotal = purchaseItems.reduce((s,it)=>s+it.qty*it.rate,0);
+  const gstTotal = purchaseItems.reduce((s,it)=>s+it.qty*it.rate*it.gst/100,0);
+  const purchaseNo = DB.settings.purchasePrefix+'-'+String(DB.counters.purchaseSeq).padStart(4,'0');
+  const rec = {
+    id: uid(),
+    purchaseNo,
+    date: document.getElementById('pDate').value || todayStr(),
+    supplierId: purchaseSupplierId,
+    supplierName: supplier?supplier.name:'',
+    items: purchaseItems,
+    subtotal, gstTotal, grandTotal: subtotal+gstTotal,
+    createdAt: Date.now()
+  };
+  DB.purchases.push(rec);
+  DB.counters.purchaseSeq++;
+  purchaseItems.forEach(it=>{
+    const p = DB.products.find(x=>x.id===it.productId);
+    if(p){ p.stock = (Number(p.stock)||0) + it.qty; p.purchasePrice = it.rate; }
+  });
+  await save('purchases'); await save('products'); await save('counters');
+  showToast(`Purchase #${purchaseNo} saved and stock updated`);
+  showView('purchases');
+}
+
+/* ================= PURCHASES HISTORY ================= */
+function renderPurchasesHistory(c){
+  const list = [...DB.purchases].sort((a,b)=>b.createdAt-a.createdAt);
+  c.innerHTML = `
+    <div class="panel"><div class="table-wrap">
+    ${list.length===0?`<div class="empty-state"><div class="big">▤</div>No purchases yet.</div>`:`
+    <table class="responsive-cards"><thead><tr><th>Purchase No.</th><th>Date</th><th>Supplier</th><th>Items</th><th>Total</th><th></th></tr></thead><tbody>
+    ${list.map(p=>`<tr>
+      <td data-label="Purchase No.">${p.purchaseNo}</td><td data-label="Date">${fmtDate(p.date)}</td><td data-label="Supplier">${esc(p.supplierName)}</td>
+      <td data-label="Items">${p.items.length} product(s)</td><td data-label="Total">${money(p.grandTotal)}</td>
+      <td class="row-actions"><button class="btn btn-sm btn-outline" data-view="${p.id}">View</button></td>
+    </tr>`).join('')}
+    </tbody></table>`}
+    </div></div>
+  `;
+  c.querySelectorAll('[data-view]').forEach(b=> b.addEventListener('click', ()=> viewPurchase(b.dataset.view)));
+}
+
+function viewPurchase(id){
+  const p = DB.purchases.find(x=>x.id===id);
+  if(!p) return;
+  openModal(`
+    <div class="modal-head"><h3>Purchase #${p.purchaseNo}</h3><button class="modal-close" id="mClose">&times;</button></div>
+    <div class="modal-body">
+      <p><b>Supplier:</b> ${esc(p.supplierName)} &nbsp; <b>Date:</b> ${fmtDate(p.date)}</p>
+      <table><thead><tr><th>Product</th><th>Qty</th><th>Rate</th><th>GST</th></tr></thead><tbody>
+      ${p.items.map(it=>`<tr><td>${esc(it.name)}</td><td>${it.qty} ${esc(it.unit)}</td><td>${money(it.rate)}</td><td>${it.gst}%</td></tr>`).join('')}
+      </tbody></table>
+      <div class="totals-box" style="margin-top:12px;">
+        <div class="trow"><span>Subtotal</span><span>${money(p.subtotal)}</span></div>
+        <div class="trow"><span>GST</span><span>${money(p.gstTotal)}</span></div>
+        <div class="trow grand"><span>Grand Total</span><span>${money(p.grandTotal)}</span></div>
+      </div>
+    </div>
+  `);
+  document.getElementById('mClose').onclick = closeModal;
+}
+
+/* ================= SALE / INVOICE ================= */
+let saleItems = [];
+let saleCustomerId = '';
+
+function renderSaleForm(c){
+  saleItems = [];
+  saleCustomerId = '';
+  const invoiceNo = DB.settings.invoicePrefix+'-'+String(DB.counters.invoiceSeq).padStart(4,'0');
+  c.innerHTML = `
+    <div class="panel">
+      <div class="panel-body">
+        <div class="form-grid">
+          <div class="field">
+            <label>Customer *</label>
+            <select id="sCustomer">
+              <option value="">-- Select customer --</option>
+              ${DB.customers.map(x=>`<option value="${x.id}">${esc(x.name)} (${esc(x.state)})</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>&nbsp;</label><button class="btn btn-outline" id="sAddCustomer" type="button">+ New Customer</button></div>
+          <div class="field"><label>Invoice No.</label><input value="${invoiceNo}" disabled></div>
+          <div class="field"><label>Date</label><input type="date" id="sDate" value="${todayStr()}"></div>
+          <div class="field"><label>Overall Discount %</label><input type="number" id="sDiscount" value="0" step="0.01"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Add Product Line</h3></div>
+      <div class="panel-body">
+        <div class="line-add">
+          <div class="field">
+            <label>Product</label>
+            <select id="ls_product">
+              <option value="">-- Select product --</option>
+              ${DB.products.map(p=>`<option value="${p.id}">${p.sku?"["+esc(p.sku)+"] ":""}${esc(p.name)} (Stock: ${p.stock})</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>Quantity</label><input type="number" id="ls_qty" value="1" min="1"></div>
+          <div class="field"><label>Rate (per unit)</label><input type="number" id="ls_rate" step="0.01"></div>
+          <div class="field"><label>GST %</label><input type="number" id="ls_gst" step="0.01" value="3"></div>
+          <div class="field"><button class="btn btn-outline" id="scanBtnSale" type="button">📷 Scan Barcode</button></div>
+          <div class="field"><button class="btn btn-gold" id="addSaleLineBtn" type="button">+ Add</button></div>
+        </div>
+        <div class="hint" id="stockHint"></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Product</th><th>Qty</th><th>Rate</th><th>GST</th><th>Line Total</th><th></th></tr></thead>
+          <tbody id="saleLinesBody"><tr><td colspan="6" style="text-align:center;color:var(--text-muted)">No items added yet</td></tr></tbody></table>
+        </div>
+        <div class="totals-box" id="saleTotals" style="margin-top:14px;"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Payment Details</h3></div>
+      <div class="panel-body">
+        <div class="form-grid">
+          <div class="field">
+            <label>Payment Status</label>
+            <select id="sPayStatus">
+              <option value="Unpaid">Unpaid</option>
+              <option value="Partial">Partial</option>
+              <option value="Paid">Paid</option>
+            </select>
+          </div>
+          <div class="field"><label>Amount Received</label><input type="number" id="sAmountPaid" step="0.01" value="0"></div>
+          <div class="field"><label>Balance Due</label><input id="sDueDisplay" disabled value="₹0.00"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="saveSaleBtn">Save Invoice</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('sCustomer').addEventListener('change', e=> saleCustomerId = e.target.value);
+  document.getElementById('sAddCustomer').addEventListener('click', ()=>{
+    openCustomerModal(null, (newCust)=>{
+      renderSaleForm(c);
+      setTimeout(()=>{ document.getElementById('sCustomer').value = newCust.id; saleCustomerId = newCust.id; }, 0);
+    });
+  });
+  document.getElementById('sDiscount').addEventListener('input', renderSaleLines);
+
+  document.getElementById('ls_product').addEventListener('change', e=>{
+    const p = DB.products.find(x=>x.id===e.target.value);
+    const hint = document.getElementById('stockHint');
+    if(p){
+      document.getElementById('ls_rate').value = p.sellingPrice || '';
+      document.getElementById('ls_gst').value = p.gst || 0;
+      hint.textContent = `Available stock: ${p.stock} ${p.unit}`;
+    } else hint.textContent = '';
+  });
+
+  document.getElementById('addSaleLineBtn').addEventListener('click', ()=>{
+    const pid = document.getElementById('ls_product').value;
+    if(!pid){ showToast('Please select a product', true); return; }
+    const p = DB.products.find(x=>x.id===pid);
+    const qty = parseFloat(document.getElementById('ls_qty').value)||0;
+    const rate = parseFloat(document.getElementById('ls_rate').value)||0;
+    const gst = parseFloat(document.getElementById('ls_gst').value)||0;
+    if(qty<=0){ showToast('Please enter a valid quantity', true); return; }
+    const alreadyAdded = saleItems.filter(x=>x.productId===pid).reduce((s,x)=>s+x.qty,0);
+    if(alreadyAdded+qty > p.stock){
+      showToast(`Only ${p.stock - alreadyAdded} ${p.unit} left in stock`, true); return;
+    }
+    saleItems.push({productId:p.id, name:p.name, sku:p.sku, unit:p.unit, hsn:p.hsn, qty, rate, gst});
+    renderSaleLines();
+  });
+
+  document.getElementById('sPayStatus').addEventListener('change', updatePaymentDisplay);
+  document.getElementById('sAmountPaid').addEventListener('input', updatePaymentDisplay);
+  document.getElementById('scanBtnSale').addEventListener('click', ()=>{
+    openScanner((code)=>{
+      const p = DB.products.find(x=> x.sku && x.sku.toLowerCase()===code.toLowerCase());
+      if(!p){ showToast('No product found for barcode: '+code, true); return; }
+      const sel = document.getElementById('ls_product');
+      sel.value = p.id;
+      sel.dispatchEvent(new Event('change'));
+      document.getElementById('ls_qty').focus();
+      showToast('Scanned: '+p.name);
+    });
+  });
+  document.getElementById('saveSaleBtn').addEventListener('click', saveSale);
+  renderSaleLines();
+}
+
+let saleGrandTotal = 0;
+function updatePaymentDisplay(){
+  const statusEl = document.getElementById('sPayStatus');
+  const amountEl = document.getElementById('sAmountPaid');
+  if(!statusEl || !amountEl) return;
+  const status = statusEl.value;
+  if(status==='Paid'){ amountEl.value = saleGrandTotal.toFixed(2); amountEl.disabled = true; }
+  else if(status==='Unpaid'){ amountEl.value = 0; amountEl.disabled = true; }
+  else { amountEl.disabled = false; }
+  const paid = parseFloat(amountEl.value)||0;
+  const due = Math.max(saleGrandTotal - paid, 0);
+  const dueEl = document.getElementById('sDueDisplay');
+  if(dueEl) dueEl.value = money(due);
+}
+
+function currentCustomerState(){
+  const cust = DB.customers.find(x=>x.id===saleCustomerId);
+  return cust ? cust.state : null;
+}
+
+function renderSaleLines(){
+  const body = document.getElementById('saleLinesBody');
+  if(saleItems.length===0){
+    body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted)">No items added yet</td></tr>`;
+  }else{
+    body.innerHTML = saleItems.map((it,idx)=>{
+      const lineTotal = it.qty*it.rate;
+      return `<tr>
+        <td>${esc(it.name)}</td><td>${it.qty} ${esc(it.unit)}</td><td>${money(it.rate)}</td><td>${it.gst}%</td>
+        <td>${money(lineTotal)}</td>
+        <td><button class="btn btn-sm btn-danger" data-rm="${idx}">✕</button></td>
+      </tr>`;
+    }).join('');
+    body.querySelectorAll('[data-rm]').forEach(b=> b.addEventListener('click', ()=>{
+      saleItems.splice(parseInt(b.dataset.rm),1);
+      renderSaleLines();
+    }));
+  }
+  const discountPct = parseFloat(document.getElementById('sDiscount')?.value)||0;
+  const subtotal = saleItems.reduce((s,it)=>s+it.qty*it.rate,0);
+  const discountAmt = subtotal*discountPct/100;
+  const taxable = subtotal - discountAmt;
+  const gstAmt = saleItems.reduce((s,it)=>{
+    const lineTaxable = it.qty*it.rate*(1-discountPct/100);
+    return s + lineTaxable*it.gst/100;
+  },0);
+  const custState = currentCustomerState();
+  const sameState = custState ? custState === DB.settings.state : true;
+  const grand = taxable + gstAmt;
+
+  document.getElementById('saleTotals').innerHTML = `
+    <div class="trow"><span>Subtotal</span><span>${money(subtotal)}</span></div>
+    <div class="trow"><span>Discount (${discountPct}%)</span><span>-${money(discountAmt)}</span></div>
+    <div class="trow"><span>Taxable Value</span><span>${money(taxable)}</span></div>
+    ${sameState? `
+    <div class="trow"><span>CGST</span><span>${money(gstAmt/2)}</span></div>
+    <div class="trow"><span>SGST</span><span>${money(gstAmt/2)}</span></div>
+    ` : `
+    <div class="trow"><span>IGST</span><span>${money(gstAmt)}</span></div>
+    `}
+    <div class="trow grand"><span>Grand Total</span><span>${money(grand)}</span></div>
+  `;
+  saleGrandTotal = grand;
+  updatePaymentDisplay();
+}
+
+async function saveSale(){
+  if(!saleCustomerId){ showToast('Please select a customer', true); return; }
+  if(saleItems.length===0){ showToast('Please add at least one product', true); return; }
+  const customer = DB.customers.find(x=>x.id===saleCustomerId);
+  const discountPct = parseFloat(document.getElementById('sDiscount').value)||0;
+  const subtotal = saleItems.reduce((s,it)=>s+it.qty*it.rate,0);
+  const discountAmt = subtotal*discountPct/100;
+  const taxable = subtotal - discountAmt;
+  const gstAmt = saleItems.reduce((s,it)=>{
+    const lineTaxable = it.qty*it.rate*(1-discountPct/100);
+    return s + lineTaxable*it.gst/100;
+  },0);
+  const sameState = customer.state === DB.settings.state;
+  const grandTotal = Math.round((taxable+gstAmt)*100)/100;
+  const invoiceNo = DB.settings.invoicePrefix+'-'+String(DB.counters.invoiceSeq).padStart(4,'0');
+
+  for(const it of saleItems){
+    const p = DB.products.find(x=>x.id===it.productId);
+    if(!p || p.stock < it.qty){ showToast(`Not enough stock for "${it.name}"`, true); return; }
+  }
+
+  const paymentStatus = document.getElementById('sPayStatus').value;
+  let amountPaid = parseFloat(document.getElementById('sAmountPaid').value)||0;
+  if(paymentStatus==='Paid') amountPaid = grandTotal;
+  if(paymentStatus==='Unpaid') amountPaid = 0;
+  amountPaid = Math.min(amountPaid, grandTotal);
+  const dueAmount = Math.round((grandTotal - amountPaid)*100)/100;
+  const invoiceDateVal = document.getElementById('sDate').value || todayStr();
+  const termsDays = Number(DB.settings.paymentTermsDays)||0;
+  const dueDateObj = new Date(invoiceDateVal);
+  dueDateObj.setDate(dueDateObj.getDate()+termsDays);
+  const paymentDueDate = dueDateObj.toISOString().slice(0,10);
+
+  const rec = {
+    id: uid(),
+    invoiceNo,
+    date: invoiceDateVal,
+    paymentDueDate,
+    customerId: saleCustomerId,
+    customerName: customer.name,
+    customerPhone: customer.phone,
+    customerState: customer.state,
+    customerGstin: customer.gstin,
+    customerAddress: customer.address,
+    items: saleItems,
+    discountPct, subtotal, discountAmt, taxable,
+    cgst: sameState? gstAmt/2 : 0,
+    sgst: sameState? gstAmt/2 : 0,
+    igst: sameState? 0 : gstAmt,
+    gstAmt, grandTotal,
+    paymentStatus, amountPaid, dueAmount,
+    createdAt: Date.now()
+  };
+  DB.sales.push(rec);
+  DB.counters.invoiceSeq++;
+  saleItems.forEach(it=>{
+    const p = DB.products.find(x=>x.id===it.productId);
+    if(p) p.stock = (Number(p.stock)||0) - it.qty;
+  });
+  await save('sales'); await save('products'); await save('counters');
+  showToast(`Invoice #${invoiceNo} saved`);
+  showView('invoices');
+  setTimeout(()=> printInvoice(rec.id), 300);
+}
+
+/* ================= INVOICES LIST ================= */
+function payTag(status){
+  const cls = status==='Paid' ? 'tag-ok' : (status==='Partial' ? 'tag-muted' : 'tag-low');
+  return `<span class="tag ${cls}">${esc(status||'Unpaid')}</span>`;
+}
+
+function renderInvoices(c, payFilter=''){
+  let list = [...DB.sales].sort((a,b)=>b.createdAt-a.createdAt);
+  if(payFilter) list = list.filter(s=> (s.paymentStatus||'Unpaid')===payFilter);
+  c.innerHTML = `
+    <div class="search-bar">
+      <select id="payFilter" style="max-width:200px;">
+        <option value="">All Payment Statuses</option>
+        <option value="Paid" ${payFilter==='Paid'?'selected':''}>Paid</option>
+        <option value="Partial" ${payFilter==='Partial'?'selected':''}>Partial</option>
+        <option value="Unpaid" ${payFilter==='Unpaid'?'selected':''}>Unpaid</option>
+      </select>
+    </div>
+    <div class="panel"><div class="table-wrap">
+    ${list.length===0?`<div class="empty-state"><div class="big">🧾</div>No invoices found.</div>`:`
+    <table class="responsive-cards"><thead><tr><th>Invoice No.</th><th>Date</th><th>Customer</th><th>Items</th><th>GST</th><th>Total</th><th>Payment</th><th>Due</th><th></th></tr></thead><tbody>
+    ${list.map(s=>`<tr>
+      <td data-label="Invoice No.">${s.invoiceNo}</td><td data-label="Date">${fmtDate(s.date)}</td><td data-label="Customer">${esc(s.customerName)}</td>
+      <td data-label="Items">${s.items.length} item(s)</td><td data-label="GST">${money(s.gstAmt)}</td><td data-label="Total"><b>${money(s.grandTotal)}</b></td>
+      <td data-label="Payment">${payTag(s.paymentStatus)}</td>
+      <td data-label="Due">${(s.dueAmount||0)>0 ? `<span style="color:var(--danger);font-weight:600">${money(s.dueAmount)}</span>` : '—'}</td>
+      <td class="row-actions">
+        <button class="btn btn-sm btn-outline" data-view="${s.id}">View</button>
+        <button class="btn btn-sm btn-gold" data-print="${s.id}">Print</button>
+      </td>
+    </tr>`).join('')}
+    </tbody></table>`}
+    </div></div>
+  `;
+  document.getElementById('payFilter').addEventListener('change', e=> renderInvoices(c, e.target.value));
+  c.querySelectorAll('[data-view]').forEach(b=> b.addEventListener('click', ()=> viewSale(b.dataset.view)));
+  c.querySelectorAll('[data-print]').forEach(b=> b.addEventListener('click', ()=> printInvoice(b.dataset.print)));
+}
+
+function viewSale(id){
+  const s = DB.sales.find(x=>x.id===id);
+  if(!s) return;
+  openModal(`
+    <div class="modal-head"><h3>Invoice #${s.invoiceNo}</h3><button class="modal-close" id="mClose">&times;</button></div>
+    <div class="modal-body">
+      <p><b>Customer:</b> ${esc(s.customerName)} &nbsp; <b>Date:</b> ${fmtDate(s.date)}</p>
+      <table><thead><tr><th>Product</th><th>Qty</th><th>Rate</th><th>GST</th></tr></thead><tbody>
+      ${s.items.map(it=>`<tr><td>${esc(it.name)}</td><td>${it.qty} ${esc(it.unit)}</td><td>${money(it.rate)}</td><td>${it.gst}%</td></tr>`).join('')}
+      </tbody></table>
+      <div class="totals-box" style="margin-top:12px;">
+        <div class="trow"><span>Subtotal</span><span>${money(s.subtotal)}</span></div>
+        <div class="trow"><span>Discount</span><span>-${money(s.discountAmt)}</span></div>
+        ${s.igst>0? `<div class="trow"><span>IGST</span><span>${money(s.igst)}</span></div>` : `
+        <div class="trow"><span>CGST</span><span>${money(s.cgst)}</span></div>
+        <div class="trow"><span>SGST</span><span>${money(s.sgst)}</span></div>`}
+        <div class="trow grand"><span>Grand Total</span><span>${money(s.grandTotal)}</span></div>
+      </div>
+      <p style="margin-top:10px;">Payment: ${payTag(s.paymentStatus)} &nbsp; Received: ${money(s.amountPaid)} &nbsp; Due: <b style="color:${(s.dueAmount||0)>0?'var(--danger)':'var(--success)'}">${money(s.dueAmount)}</b></p>
+      <div class="form-actions">
+        <button class="btn btn-outline" id="updatePayBtn">Update Payment</button>
+        <button class="btn btn-gold" id="printBtn">Print</button>
+      </div>
+    </div>
+  `);
+  document.getElementById('mClose').onclick = closeModal;
+  document.getElementById('printBtn').onclick = ()=> printInvoice(s.id);
+  document.getElementById('updatePayBtn').onclick = ()=> openPaymentModal(s.id);
+}
+
+function openPaymentModal(id){
+  const s = DB.sales.find(x=>x.id===id);
+  if(!s) return;
+  openModal(`
+    <div class="modal-head"><h3>Update Payment — ${s.invoiceNo}</h3><button class="modal-close" id="mClose">&times;</button></div>
+    <div class="modal-body">
+      <p>Invoice Total: <b>${money(s.grandTotal)}</b></p>
+      <div class="form-grid">
+        <div class="field">
+          <label>Payment Status</label>
+          <select id="up_status">
+            <option value="Unpaid" ${s.paymentStatus==='Unpaid'?'selected':''}>Unpaid</option>
+            <option value="Partial" ${s.paymentStatus==='Partial'?'selected':''}>Partial</option>
+            <option value="Paid" ${s.paymentStatus==='Paid'?'selected':''}>Paid</option>
+          </select>
+        </div>
+        <div class="field"><label>Amount Received</label><input type="number" id="up_amount" step="0.01" value="${s.amountPaid||0}" ${s.paymentStatus!=='Partial'?'disabled':''}></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-outline" id="mCancel">Cancel</button>
+        <button class="btn btn-primary" id="mSave">Save</button>
+      </div>
+    </div>
+  `);
+  document.getElementById('mClose').onclick = closeModal;
+  document.getElementById('mCancel').onclick = closeModal;
+  document.getElementById('up_status').addEventListener('change', e=>{
+    const amtEl = document.getElementById('up_amount');
+    if(e.target.value==='Paid'){ amtEl.value = s.grandTotal; amtEl.disabled = true; }
+    else if(e.target.value==='Unpaid'){ amtEl.value = 0; amtEl.disabled = true; }
+    else amtEl.disabled = false;
+  });
+  document.getElementById('mSave').onclick = async ()=>{
+    const status = document.getElementById('up_status').value;
+    let paid = parseFloat(document.getElementById('up_amount').value)||0;
+    if(status==='Paid') paid = s.grandTotal;
+    if(status==='Unpaid') paid = 0;
+    paid = Math.min(paid, s.grandTotal);
+    s.paymentStatus = status;
+    s.amountPaid = paid;
+    s.dueAmount = Math.round((s.grandTotal - paid)*100)/100;
+    await save('sales');
+    closeModal();
+    renderInvoices(document.getElementById('content'));
+    showToast('Payment updated');
+  };
+}
+
+function printInvoice(id){
+  const s = DB.sales.find(x=>x.id===id);
+  if(!s) return;
+  const set = DB.settings;
+  const disc = s.discountPct||0;
+
+  const itemRows = s.items.map((it,i)=>{
+    const lineTaxable = it.qty*it.rate*(1-disc/100);
+    const lineTax = lineTaxable*it.gst/100;
+    const lineAmount = lineTaxable+lineTax;
+    return `<tr>
+      <td>${i+1}</td>
+      <td>${esc(it.name)}</td>
+      <td>${esc(it.hsn||'7117')}</td>
+      <td>${it.qty} ${esc(it.unit)}</td>
+      <td>${money(it.rate)}</td>
+      <td>${it.gst}%</td>
+      <td>${money(lineTax)}</td>
+      <td>${money(lineAmount)}</td>
+    </tr>`;
+  }).join('');
+
+  const gstFootRows = s.igst>0
+    ? `<tr><td colspan="6" class="inv-foot-label">IGST @${s.items[0]?s.items[0].gst:0}%</td><td colspan="2">${money(s.igst)}</td></tr>
+       <tr><td colspan="6" style="font-size:11px;color:#8A7C6C;border:none;">* For intra-state supply, replace IGST with CGST+SGST</td><td colspan="2" style="border:none;"></td></tr>`
+    : `<tr><td colspan="6" class="inv-foot-label">CGST @${s.items[0]?(s.items[0].gst/2):0}%</td><td colspan="2">${money(s.cgst)}</td></tr>
+       <tr><td colspan="6" class="inv-foot-label">SGST @${s.items[0]?(s.items[0].gst/2):0}%</td><td colspan="2">${money(s.sgst)}</td></tr>
+       <tr><td colspan="6" style="font-size:11px;color:#8A7C6C;border:none;">* For inter-state supply, replace CGST+SGST with IGST @${s.items[0]?s.items[0].gst:0}%</td><td colspan="2" style="border:none;"></td></tr>`;
+
+  const termsList = (set.terms&&set.terms.length? set.terms : DEFAULTS.settings.terms).map(t=>`<li>${esc(t)}</li>`).join('');
+
+  document.getElementById('printArea').innerHTML = `
+    <div class="inv-print">
+      <div class="inv-band-title"><h2>&#10022; ${esc(set.bizName).toUpperCase()} &#10022;</h2></div>
+      <div class="inv-band-sub">
+        ${esc(set.address||'')}<br>
+        Mob: ${esc(set.phone||'-')} ${set.email?(' | Email: '+esc(set.email)):''} ${set.gstin?(' | GSTIN: '+esc(set.gstin)):''}
+      </div>
+      <div class="inv-band-black">TAX INVOICE</div>
+      <div class="inv-meta-grid">
+        <div class="inv-meta-col">
+          <div class="inv-meta-row"><span class="inv-meta-label">Invoice No.:</span><span class="inv-meta-value">${s.invoiceNo}</span></div>
+          <div class="inv-meta-row"><span class="inv-meta-label">Invoice Date:</span><span class="inv-meta-value">${fmtDate(s.date)}</span></div>
+          <div class="inv-meta-row"><span class="inv-meta-label">Payment Due Date:</span><span class="inv-meta-value">${s.paymentDueDate?fmtDate(s.paymentDueDate):'DD/MM/YYYY'}</span></div>
+          <div class="inv-meta-row"><span class="inv-meta-label">Place of Supply:</span><span class="inv-meta-value">${esc(s.customerState||'-')} (${stateCode(s.customerState)})</span></div>
+        </div>
+        <div class="inv-meta-col">
+          <div class="inv-meta-row"><span class="inv-meta-label">Bill To:</span><span class="inv-meta-value">${esc(s.customerName)}</span></div>
+          <div class="inv-meta-row"><span class="inv-meta-label">GSTIN:</span><span class="${s.customerGstin?'inv-meta-value':'inv-meta-placeholder'}">${s.customerGstin?esc(s.customerGstin):'GSTIN (if applicable)'}</span></div>
+          <div class="inv-meta-row"><span class="inv-meta-label">State:</span><span class="inv-meta-value">${esc(s.customerState||'-')}</span></div>
+          <div class="inv-meta-row"><span class="inv-meta-label">Mobile:</span><span class="inv-meta-value">${esc(s.customerPhone||'-')}</span></div>
+        </div>
+      </div>
+      <table class="items-table">
+        <thead><tr><th>#</th><th>Description of Goods / Services</th><th>HSN Code</th><th>Qty</th><th>Unit Price (₹)</th><th>GST%</th><th>GST Amt (₹)</th><th>Amount (₹)</th></tr></thead>
+        <tbody>${itemRows}</tbody>
+      </table>
+      <table class="inv-foot-table" style="margin-top:-1px;">
+        <tbody>
+          <tr><td colspan="6" class="inv-foot-label">Sub Total (before GST)</td><td>${money(s.gstAmt)}</td><td>${money(s.subtotal)}</td></tr>
+          ${disc>0? `<tr><td colspan="6" class="inv-foot-label">Discount (${disc}%)</td><td></td><td>-${money(s.discountAmt)}</td></tr>
+          <tr><td colspan="6" class="inv-foot-label">Taxable Value</td><td></td><td>${money(s.taxable)}</td></tr>`:''}
+          ${gstFootRows}
+          <tr class="inv-grand-row"><td colspan="6" style="text-align:right;">GRAND TOTAL (₹)</td><td colspan="2">${money(s.grandTotal)}</td></tr>
+        </tbody>
+      </table>
+      <div class="inv-words">Amount in words: ${numToWords(s.grandTotal)}</div>
+      <div class="inv-words">Payment Status: <b>${esc(s.paymentStatus||'Unpaid')}</b> &nbsp;|&nbsp; Received: ${money(s.amountPaid)} &nbsp;|&nbsp; Balance Due: <b>${money(s.dueAmount)}</b></div>
+
+      <div class="inv-terms">
+        <div class="inv-terms-head">Terms &amp; Conditions</div>
+        <div class="inv-terms-body"><ol>${termsList}</ol></div>
+      </div>
+
+      <div class="inv-sign-row">
+        <div class="inv-sign-col">
+          <div class="sig-space"></div>
+          <div class="sig-line">Customer Signature</div>
+        </div>
+        <div class="inv-sign-col">
+          <div class="for-biz">For ${esc(set.bizName)}</div>
+          <div class="sig-line">Authorised Signatory</div>
+          <div class="sig-line">(Seal &amp; Signature)</div>
+        </div>
+      </div>
+      <div class="inv-thanks-bar"></div>
+      <div class="inv-thanks-text">Thank you for your business!</div>
+    </div>
+  `;
+  window.print();
+}
+
+
+/* ================= GST RETURN SUMMARY ================= */
+function monthRange(offset=0){
+  const d = new Date();
+  d.setDate(1);
+  d.setMonth(d.getMonth()+offset);
+  const first = new Date(d.getFullYear(), d.getMonth(), 1);
+  const last = new Date(d.getFullYear(), d.getMonth()+1, 0);
+  return [first.toISOString().slice(0,10), last.toISOString().slice(0,10)];
+}
+function quarterRange(){
+  const d = new Date();
+  const qStartMonth = Math.floor(d.getMonth()/3)*3;
+  const first = new Date(d.getFullYear(), qStartMonth, 1);
+  const last = new Date(d.getFullYear(), qStartMonth+3, 0);
+  return [first.toISOString().slice(0,10), last.toISOString().slice(0,10)];
+}
+function yearRange(){
+  const d = new Date();
+  return [`${d.getFullYear()}-01-01`, `${d.getFullYear()}-12-31`];
+}
+
+function renderGSTSummary(c, from, to){
+  if(!from || !to){ [from, to] = monthRange(0); }
+
+  const salesInRange = DB.sales.filter(s=> s.date>=from && s.date<=to);
+  const purchasesInRange = DB.purchases.filter(p=> p.date>=from && p.date<=to);
+
+  // Rate-wise breakup — Sales (Output tax)
+  const salesRateMap = {};
+  salesInRange.forEach(s=>{
+    const disc = s.discountPct||0;
+    s.items.forEach(it=>{
+      const taxable = it.qty*it.rate*(1-disc/100);
+      const tax = taxable*it.gst/100;
+      const key = it.gst;
+      if(!salesRateMap[key]) salesRateMap[key] = {taxable:0, tax:0};
+      salesRateMap[key].taxable += taxable;
+      salesRateMap[key].tax += tax;
+    });
+  });
+
+  // Rate-wise breakup — Purchases (Input tax / ITC)
+  const purchRateMap = {};
+  purchasesInRange.forEach(p=>{
+    p.items.forEach(it=>{
+      const taxable = it.qty*it.rate;
+      const tax = taxable*it.gst/100;
+      const key = it.gst;
+      if(!purchRateMap[key]) purchRateMap[key] = {taxable:0, tax:0};
+      purchRateMap[key].taxable += taxable;
+      purchRateMap[key].tax += tax;
+    });
+  });
+
+  const totalTaxableSales = salesInRange.reduce((s,x)=>s+x.taxable,0);
+  const totalOutputGST = salesInRange.reduce((s,x)=>s+x.gstAmt,0);
+  const totalCGST = salesInRange.reduce((s,x)=>s+(x.cgst||0),0);
+  const totalSGST = salesInRange.reduce((s,x)=>s+(x.sgst||0),0);
+  const totalIGST = salesInRange.reduce((s,x)=>s+(x.igst||0),0);
+  const totalInvoiceValue = salesInRange.reduce((s,x)=>s+x.grandTotal,0);
+
+  const totalTaxablePurch = purchasesInRange.reduce((s,x)=>s+x.subtotal,0);
+  const totalInputGST = purchasesInRange.reduce((s,x)=>s+x.gstTotal,0);
+  const totalPurchValue = purchasesInRange.reduce((s,x)=>s+x.grandTotal,0);
+
+  const netPayable = Math.round((totalOutputGST-totalInputGST)*100)/100;
+
+  const b2b = salesInRange.filter(s=> s.customerGstin && s.customerGstin.trim());
+  const b2c = salesInRange.filter(s=> !s.customerGstin || !s.customerGstin.trim());
+  const b2bTaxable = b2b.reduce((s,x)=>s+x.taxable,0), b2bTax = b2b.reduce((s,x)=>s+x.gstAmt,0);
+  const b2cTaxable = b2c.reduce((s,x)=>s+x.taxable,0), b2cTax = b2c.reduce((s,x)=>s+x.gstAmt,0);
+
+  const rateRows = (map)=> Object.keys(map).sort((a,b)=>a-b).map(k=>`
+    <tr><td>${k}%</td><td>${money(map[k].taxable)}</td><td>${money(map[k].tax)}</td></tr>
+  `).join('') || `<tr><td colspan="3" style="text-align:center;color:var(--text-muted)">No data</td></tr>`;
+
+  c.innerHTML = `
+    <div class="panel">
+      <div class="panel-body">
+        <div class="form-grid">
+          <div class="field"><label>From Date</label><input type="date" id="gFrom" value="${from}"></div>
+          <div class="field"><label>To Date</label><input type="date" id="gTo" value="${to}"></div>
+          <div class="field"><label>&nbsp;</label><button class="btn btn-primary" id="gApply" type="button">Apply</button></div>
+        </div>
+        <div class="search-bar" style="margin-top:14px;">
+          <button class="btn btn-sm btn-outline" data-preset="thisMonth">This Month</button>
+          <button class="btn btn-sm btn-outline" data-preset="lastMonth">Last Month</button>
+          <button class="btn btn-sm btn-outline" data-preset="thisQuarter">This Quarter</button>
+          <button class="btn btn-sm btn-outline" data-preset="thisYear">This Year</button>
+          <button class="btn btn-sm btn-outline" data-preset="allTime">All Time</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-cards">
+      <div class="card"><div class="stat-label">Taxable Sales (Outward)</div><div class="stat-value">${money(totalTaxableSales)}</div><div class="stat-sub">${salesInRange.length} invoice(s)</div></div>
+      <div class="card"><div class="stat-label">Output GST (Collected)</div><div class="stat-value gold">${money(totalOutputGST)}</div><div class="stat-sub">CGST ${money(totalCGST)} + SGST ${money(totalSGST)} + IGST ${money(totalIGST)}</div></div>
+      <div class="card"><div class="stat-label">Input GST (ITC on Purchase)</div><div class="stat-value">${money(totalInputGST)}</div><div class="stat-sub">${purchasesInRange.length} purchase(s), taxable ${money(totalTaxablePurch)}</div></div>
+      <div class="card"><div class="stat-label">Net GST Payable</div><div class="stat-value" style="color:${netPayable>=0?'var(--danger)':'var(--success)'}">${money(Math.abs(netPayable))}</div><div class="stat-sub">${netPayable>=0?'Payable to government':'Excess ITC — carried forward'}</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Outward Supplies — Rate-wise (Output Tax)</h3></div>
+      <div class="panel-body">
+        <div class="table-wrap"><table><thead><tr><th>GST Rate</th><th>Taxable Value</th><th>Tax Amount</th></tr></thead>
+        <tbody>${rateRows(salesRateMap)}</tbody></table></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>B2B vs B2C Summary (Sales)</h3></div>
+      <div class="panel-body">
+        <div class="table-wrap"><table><thead><tr><th>Type</th><th>Invoices</th><th>Taxable Value</th><th>Tax Amount</th></tr></thead>
+        <tbody>
+          <tr><td>B2B (with GSTIN)</td><td>${b2b.length}</td><td>${money(b2bTaxable)}</td><td>${money(b2bTax)}</td></tr>
+          <tr><td>B2C (no GSTIN)</td><td>${b2c.length}</td><td>${money(b2cTaxable)}</td><td>${money(b2cTax)}</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Inward Supplies — Rate-wise (Input Tax / ITC)</h3></div>
+      <div class="panel-body">
+        <div class="table-wrap"><table><thead><tr><th>GST Rate</th><th>Taxable Value</th><th>Tax Amount</th></tr></thead>
+        <tbody>${rateRows(purchRateMap)}</tbody></table></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Invoices in Period</h3><button class="btn btn-sm btn-gold" id="printGstBtn">Print Summary</button></div>
+      <div class="panel-body">
+        <div class="table-wrap">
+        ${salesInRange.length===0? `<div class="empty-state">No invoices in this period.</div>` : `
+        <table><thead><tr><th>Invoice No.</th><th>Date</th><th>Customer</th><th>Taxable</th><th>GST</th><th>Total</th></tr></thead><tbody>
+        ${[...salesInRange].sort((a,b)=>a.date.localeCompare(b.date)).map(s=>`<tr><td>${s.invoiceNo}</td><td>${fmtDate(s.date)}</td><td>${esc(s.customerName)}</td><td>${money(s.taxable)}</td><td>${money(s.gstAmt)}</td><td>${money(s.grandTotal)}</td></tr>`).join('')}
+        </tbody></table>`}
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('gApply').addEventListener('click', ()=>{
+    const f = document.getElementById('gFrom').value;
+    const t = document.getElementById('gTo').value;
+    if(f && t) renderGSTSummary(c, f, t);
+  });
+  c.querySelectorAll('[data-preset]').forEach(b=> b.addEventListener('click', ()=>{
+    let range;
+    if(b.dataset.preset==='thisMonth') range = monthRange(0);
+    else if(b.dataset.preset==='lastMonth') range = monthRange(-1);
+    else if(b.dataset.preset==='thisQuarter') range = quarterRange();
+    else if(b.dataset.preset==='thisYear') range = yearRange();
+    else range = ['2000-01-01', '2100-12-31'];
+    renderGSTSummary(c, range[0], range[1]);
+  }));
+  document.getElementById('printGstBtn').addEventListener('click', ()=> printGSTSummary(from, to, {
+    totalTaxableSales, totalOutputGST, totalCGST, totalSGST, totalIGST,
+    totalTaxablePurch, totalInputGST, netPayable, salesRateMap, purchRateMap,
+    b2b, b2c, b2bTaxable, b2bTax, b2cTaxable, b2cTax
+  }));
+}
+
+function printGSTSummary(from, to, d){
+  const set = DB.settings;
+  const rateRows = (map)=> Object.keys(map).sort((a,b)=>a-b).map(k=>`
+    <tr><td>${k}%</td><td>${money(map[k].taxable)}</td><td>${money(map[k].tax)}</td></tr>
+  `).join('') || `<tr><td colspan="3" style="text-align:center">No data</td></tr>`;
+  document.getElementById('printArea').innerHTML = `
+    <div class="inv-print">
+      <div class="inv-head">
+        <div>
+          <h2>${esc(set.bizName)}</h2>
+          <div>${esc(set.address||'')}</div>
+          <div>GSTIN: ${esc(set.gstin||'-')}</div>
+        </div>
+        <div class="r">
+          <h2>GST RETURN SUMMARY</h2>
+          <div>Period: ${fmtDate(from)} to ${fmtDate(to)}</div>
+        </div>
+      </div>
+      <h3 style="font-family:'Work Sans';font-size:14px;">Outward Supplies (Sales) — Rate-wise</h3>
+      <table><thead><tr><th>GST Rate</th><th>Taxable Value</th><th>Tax Amount</th></tr></thead><tbody>${rateRows(d.salesRateMap)}</tbody></table>
+      <h3 style="font-family:'Work Sans';font-size:14px;margin-top:16px;">Inward Supplies (Purchases) — Rate-wise</h3>
+      <table><thead><tr><th>GST Rate</th><th>Taxable Value</th><th>Tax Amount</th></tr></thead><tbody>${rateRows(d.purchRateMap)}</tbody></table>
+      <h3 style="font-family:'Work Sans';font-size:14px;margin-top:16px;">B2B vs B2C</h3>
+      <table><thead><tr><th>Type</th><th>Invoices</th><th>Taxable Value</th><th>Tax Amount</th></tr></thead><tbody>
+        <tr><td>B2B</td><td>${d.b2b.length}</td><td>${money(d.b2bTaxable)}</td><td>${money(d.b2bTax)}</td></tr>
+        <tr><td>B2C</td><td>${d.b2c.length}</td><td>${money(d.b2cTaxable)}</td><td>${money(d.b2cTax)}</td></tr>
+      </tbody></table>
+      <div class="inv-totals" style="max-width:360px;">
+        <div class="trow"><span>Total Taxable Sales</span><span>${money(d.totalTaxableSales)}</span></div>
+        <div class="trow"><span>Output GST (CGST+SGST+IGST)</span><span>${money(d.totalOutputGST)}</span></div>
+        <div class="trow"><span>Total Taxable Purchases</span><span>${money(d.totalTaxablePurch)}</span></div>
+        <div class="trow"><span>Input GST (ITC)</span><span>${money(d.totalInputGST)}</span></div>
+        <div class="trow grand"><span>Net GST Payable</span><span>${money(Math.abs(d.netPayable))} ${d.netPayable<0?'(Excess ITC)':''}</span></div>
+      </div>
+      <div class="inv-foot"><div>This is an internal summary for GST filing reference. Please verify with your CA/GST practitioner before filing.</div></div>
+    </div>
+  `;
+  window.print();
+}
+
+/* ================= SETTINGS ================= */
+function renderSettings(c){
+  const s = DB.settings;
+  c.innerHTML = `
+    <div class="panel">
+      <div class="panel-head"><h3>Business Profile</h3></div>
+      <div class="panel-body">
+        <div class="form-grid">
+          <div class="field field-full"><label>Business Name</label><input id="st_name" value="${esc(s.bizName)}"></div>
+          <div class="field field-full"><label>Address</label><textarea id="st_addr" rows="2">${esc(s.address)}</textarea></div>
+          <div class="field"><label>Phone</label><input id="st_phone" value="${esc(s.phone)}"></div>
+          <div class="field"><label>Email</label><input id="st_email" value="${esc(s.email)}"></div>
+          <div class="field"><label>GSTIN</label><input id="st_gstin" value="${esc(s.gstin)}"></div>
+          <div class="field"><label>State</label><select id="st_state">${STATES.map(x=>`<option ${s.state===x?'selected':''}>${x}</option>`).join('')}</select></div>
+          <div class="field"><label>Invoice Prefix</label><input id="st_invPrefix" value="${esc(s.invoicePrefix)}"></div>
+          <div class="field"><label>Purchase Prefix</label><input id="st_purPrefix" value="${esc(s.purchasePrefix)}"></div>
+          <div class="field"><label>Payment Terms (days)</label><input id="st_termsDays" type="number" value="${s.paymentTermsDays ?? 30}"></div>
+        </div>
+        <div class="form-actions"><button class="btn btn-primary" id="saveSettingsBtn">Save</button></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Invoice Terms &amp; Conditions</h3></div>
+      <div class="panel-body">
+        <label>One line per term (shown as a numbered list on the printed invoice)</label>
+        <textarea id="st_terms" rows="5">${esc((s.terms&&s.terms.length?s.terms:DEFAULTS.settings.terms).join('\n'))}</textarea>
+        <div class="form-actions"><button class="btn btn-primary" id="saveTermsBtn">Save Terms</button></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Cloud Sync (Google Sheets)</h3></div>
+      <div class="panel-body">
+        <p class="hint">Paste your Google Apps Script Web App URL here to save data to a Google Sheet — so it's safe even if you lose your phone, and works across multiple devices. <span id="syncStatusLine" style="font-weight:700;"></span></p>
+        <div class="field field-full"><label>Web App URL</label><input id="st_gsheetUrl" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(getGSheetUrl())}"></div>
+        <div class="form-actions" style="flex-wrap:wrap;">
+          <button class="btn btn-primary" id="saveGsheetBtn">Save & Connect</button>
+          <button class="btn btn-outline" id="pushAllBtn">Push All Data Now</button>
+          <button class="btn btn-outline" id="pullAllBtn">Pull Latest Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Data Backup</h3></div>
+      <div class="panel-body">
+        <p class="hint">Storage status: ${STORAGE_OK
+          ? '<span style="color:var(--success);font-weight:700;">✓ Saving normally in this browser</span>'
+          : '<span style="color:var(--danger);font-weight:700;">✗ Not saving — open this file in Chrome directly, not a quick-view/preview</span>'}</p>
+        <p class="hint">Download all your data (products, customers, purchases, invoices) as a file to keep it safe. Do this regularly — it also works as a safety net if browser storage isn't saving.</p>
+        <button class="btn btn-outline" id="exportBtn">Download JSON Backup</button>
+        <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
+          <label>Restore from a backup file (replaces all current data)</label>
+          <input type="file" id="importFile" accept=".json">
+          <div class="form-actions" style="margin-top:10px;"><button class="btn btn-danger" id="importBtn">Restore Backup</button></div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('saveSettingsBtn').addEventListener('click', async ()=>{
+    DB.settings = {
+      ...DB.settings,
+      bizName: document.getElementById('st_name').value.trim() || DEFAULTS.settings.bizName,
+      address: document.getElementById('st_addr').value.trim(),
+      phone: document.getElementById('st_phone').value.trim(),
+      email: document.getElementById('st_email').value.trim(),
+      gstin: document.getElementById('st_gstin').value.trim(),
+      state: document.getElementById('st_state').value,
+      invoicePrefix: document.getElementById('st_invPrefix').value.trim() || 'INV',
+      purchasePrefix: document.getElementById('st_purPrefix').value.trim() || 'PUR',
+      paymentTermsDays: parseInt(document.getElementById('st_termsDays').value)||30,
+    };
+    await save('settings');
+    document.getElementById('bizNameTag').textContent = DB.settings.bizName;
+    showToast('Settings saved');
+  });
+  document.getElementById('saveTermsBtn').addEventListener('click', async ()=>{
+    const lines = document.getElementById('st_terms').value.split('\n').map(l=>l.trim()).filter(Boolean);
+    DB.settings.terms = lines.length? lines : DEFAULTS.settings.terms;
+    await save('settings');
+    showToast('Terms & Conditions saved');
+  });
+  const statusLineEl = document.getElementById('syncStatusLine');
+  function refreshStatusLine(){
+    const map = {
+      unconfigured: '(not connected)',
+      syncing: '(syncing…)',
+      synced: '(✓ connected & synced)',
+      offline: '(offline — will sync later)',
+      error: '(sync error — will retry)'
+    };
+    statusLineEl.textContent = map[SYNC_STATUS] || '';
+  }
+  refreshStatusLine();
+  document.getElementById('saveGsheetBtn').addEventListener('click', async ()=>{
+    const url = document.getElementById('st_gsheetUrl').value.trim();
+    setGSheetUrlValue(url);
+    if(!url){ setSyncStatus('unconfigured'); refreshStatusLine(); showToast('Cloud sync URL cleared'); return; }
+    showToast('Connecting…');
+    const ok = await pushAllKeysNow();
+    refreshStatusLine();
+    showToast(ok ? 'Connected — all data pushed to Google Sheets' : 'Could not reach the sheet — check the URL and your internet', !ok);
+  });
+  document.getElementById('pushAllBtn').addEventListener('click', async ()=>{
+    if(!getGSheetUrl()){ showToast('Set and save the Web App URL first', true); return; }
+    showToast('Pushing all data…');
+    const ok = await pushAllKeysNow();
+    refreshStatusLine();
+    showToast(ok ? 'All data pushed to Google Sheets' : 'Push failed — check your internet connection', !ok);
+  });
+  document.getElementById('pullAllBtn').addEventListener('click', async ()=>{
+    if(!getGSheetUrl()){ showToast('Set and save the Web App URL first', true); return; }
+    if(!confirm('This will overwrite the data on THIS device with whatever is currently in the Google Sheet. Continue?')) return;
+    showToast('Pulling latest data…');
+    const serverData = await pullAllFromSheet();
+    if(serverData){
+      for(const key of STORE_KEYS){
+        if(serverData[key] !== undefined && serverData[key] !== null){
+          DB[key] = serverData[key];
+          await save(key);
+        }
+      }
+      refreshStatusLine();
+      showToast('Latest data pulled from Google Sheets');
+      showView('settings');
+    }else{
+      refreshStatusLine();
+      showToast('Could not pull data — check your internet connection', true);
+    }
+  });
+  document.getElementById('exportBtn').addEventListener('click', ()=>{
+    const blob = new Blob([JSON.stringify(DB,null,2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'johuri-khata-backup-'+todayStr()+'.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById('importBtn').addEventListener('click', ()=>{
+    const fileInput = document.getElementById('importFile');
+    const file = fileInput.files[0];
+    if(!file){ showToast('Please choose a backup .json file first', true); return; }
+    if(!confirm('This will replace ALL current data in this browser with the backup file. Continue?')) return;
+    const reader = new FileReader();
+    reader.onload = async (e)=>{
+      try{
+        const parsed = JSON.parse(e.target.result);
+        for(const key of STORE_KEYS){
+          if(parsed[key]!==undefined){
+            DB[key] = parsed[key];
+            await save(key);
+          }
+        }
+        showToast('Backup restored successfully');
+        showView('dashboard');
+      }catch(err){
+        showToast('Invalid backup file', true);
+      }
+    };
+    reader.readAsText(file);
+  });
+}
+
+/* ================= INIT ================= */
+async function init(){
+  setSyncStatus(getGSheetUrl() ? 'syncing' : 'unconfigured');
+  await loadAll();
+  document.getElementById('bizNameTag').textContent = DB.settings.bizName;
+  renderNav();
+  showView('dashboard');
+}
+init();
+</script>
+</body>
+</html>
